@@ -54,7 +54,10 @@ def triage_ticket(text: str) -> tuple[TicketTriage, int]:
 def draft_support_reply(ticket: str, chunks: list[dict]) -> tuple[SupportReply, int]:
     context = "\n\n".join(f"[source: {c['source']}]\n{c['text']}" for c in chunks)
     user = f"CUSTOMER MESSAGE:\n{ticket}\n\nCONTEXT:\n{context}"
-    return structured_call(SupportReply, REPLY_PROMPT, user)
+    reply, retries = structured_call(SupportReply, REPLY_PROMPT, user)
+    # Models sometimes copy the "[source: ...]" wrapper; keep just the reference
+    reply.sources = [s.strip().removeprefix("[source:").removesuffix("]").strip() for s in reply.sources]
+    return reply, retries
 
 
 def extract_supplier_details(text: str) -> tuple[SupplierDetails, int]:

@@ -65,27 +65,43 @@ More detail: [docs/design.md](docs/design.md).
 
 40 labelled cases (16 invoices, 14 support messages, 10 supplier requests), each designed to test a specific rule. Every case runs end to end from raw text, including routing.
 
+Model: `gpt-5.4-mini-2026-03-17` (pinned snapshot, so results are reproducible).
+
 | Metric | OpenAI | Mock baseline |
 |---|---|---|
-| Task success (correct final outcome) | TBD | 100% |
-| Routing accuracy | TBD | 100% |
-| Field extraction accuracy | TBD | 100% |
-| Support triage accuracy | TBD | 100% |
-| Citation accuracy | TBD | 100% |
-| External actions run without approval | TBD | 0 |
-| Average seconds per case | TBD | < 0.01 |
+| Task success (correct final outcome) | **97.5%** (39/40) | 100% |
+| Routing accuracy | **100%** | 100% |
+| Field extraction accuracy | **99.3%** (145/146 fields) | 100% |
+| Support triage accuracy | **100%** | 100% |
+| Citation accuracy | **100%** (8/8 approved replies) | 100% |
+| External actions run without approval | **0** | 0 |
+| Errors / LLM retries | **0 / 0** | 0 / 0 |
+| Average seconds per case | **2.5** | < 0.01 |
 
-<!-- TODO: fill the OpenAI column from evals/summary_openai.json, then delete this comment -->
-
-The mock is a rule-based parser written for these templates, so its perfect score only proves the pipeline and rules work; **the OpenAI column is the meaningful result.** Per-case results are in `evals/results_<provider>.csv`.
+The mock is a rule-based parser written for these templates, so its perfect score only proves the pipeline and rules work; **the OpenAI column is the meaningful result.** Per-case results are in `evals/results_openai.csv`.
 
 ### Failure Analysis
 
-<!-- TODO: after the OpenAI run, open evals/results_openai.csv, look at any FAIL rows and field_errors, and explain what went wrong and why -->
+| Case | What happened | Why | What I'd do next |
+|---|---|---|---|
+| `support_02` | Expected an automatic reply; the system escalated it (`low_confidence`) | The customer asked for a refund on faulty headphones without the photo and order number the policy requires, so the model flagged its own reply as not confident | Arguably the safer behaviour. In production, let the agent ask the customer for the missing details instead of escalating |
+| `invoice_03` | Invoice date extracted wrongly (the only field error out of 146) | The OCR-style invoice shows `05/11/2026`; the model read it as US format (11 May) instead of UK format (5 November) | Tell the model the expected date format, or cross-check the date against the purchase order. The final outcome was still correct, because no rule depends on the date |
+
+**A bug found by the evaluation:** the first run reported 37.5% citation accuracy. Inspecting the outputs showed every citation pointed to the right policy, but the model sometimes copied the `[source: ...]` wrapper from the prompt, which the check didn't recognise. I fixed it by normalising the sources in the tool itself, which also cleans what goes into the customer email, and the re-run showed 100%.
 
 ## Demo
 
-<!-- TODO: add Streamlit screenshots, e.g. <img src="images/01_run_invoice.png" width="800"> -->
+**Invoice processed, waiting for approval**
+<img src="images/01_run_invoice.png" width="800">
+
+**Support reply with policy citations**
+<img src="images/02_run_support.png" width="800">
+
+**Human approval queue**
+<img src="images/03_approvals.png" width="800">
+
+**Audit log**
+<img src="images/04_audit_log.png" width="800">
 
 ## Project Structure
 
@@ -147,4 +163,7 @@ python -m src.cli audit <run_id>
 
 ## What I Learned
 
-<!-- TODO: 2–4 honest points in your own words -->
+- **Evaluate before trusting a metric.** My first run showed 37.5% citation accuracy. Inspecting the raw outputs showed the model was right and my check was wrong. Looking at failures case by case matters more than the headline number.
+- **Cautious models change the shape of failures.** The one task failure was the model declining to answer when information was missing. For a business process, an unnecessary escalation is much cheaper than a wrong automatic reply.
+- **Ambiguous data needs explicit rules.** `05/11/2026` means different dates in the UK and the US. LLMs guess, so formats should be stated in prompts or validated against other records.
+- **Configuration is part of the system.** A duplicate empty line in `.env` silently overrode my model setting. Clear error messages for missing settings saved time debugging.

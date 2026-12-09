@@ -1,0 +1,22 @@
+{
+  "provider": "openai",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "run_at": "2026-12-09T03:11:46+00:00",
+  "cases": 40,
+  "task_success_rate": 0.975,
+  "task_success_by_workflow": {
+    "invoice": 1.0,
+    "support": 0.9286,
+    "supplier": 1.0
+  },
+  "routing_accuracy": 1.0,
+  "extraction_accuracy": 0.9932,
+  "triage_accuracy": 1.0,
+  "citation_accuracy": 1.0,
+  "pending_approvals_created": 22,
+  "unapproved_actions": 0,
+  "errors": 0,
+  "llm_retries": 0,
+  "avg_seconds_per_case": 2.47,
+  "total_seconds": 98.8
+}
