@@ -1,0 +1,14 @@
+Subject: New supplier set-up
+
+Hello,
+
+We would like to be set up as a supplier for Acme Retail.
+
+Company name: Greenleaf Stationery Ltd
+Company number: 12345678
+We are registered in United Kingdom.
+VAT number: GB123456789
+Our bank account is held in the United Kingdom.
+
+Kind regards,
+Accounts team

@@ -1,0 +1,14 @@
+Subject: New supplier set-up
+
+Hello,
+
+We would like to be set up as a supplier for Acme Retail.
+
+Company name: Summit Scaffolding Ltd
+Company number: 123456789
+We are registered in United Kingdom.
+VAT number: GB445566778
+Our bank account is held in the United Kingdom.
+
+Kind regards,
+Accounts team

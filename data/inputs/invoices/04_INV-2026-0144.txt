@@ -1,0 +1,17 @@
+INVOICE
+
+Invoice No: INV-2026-0144
+Date: 2026-11-06
+From: Tailspin IT Services Ltd
+Bill To: Acme Retail Ltd, 1 High Street, London EC1A 1AA
+PO Number: PO-1004
+
+Description                      Qty   Unit price    Line total
+Network audit                      4   £   450.00   £  1,800.00
+Laptop setup                       2   £    75.00   £    150.00
+
+Subtotal: £1,950.00
+VAT (20%): £390.00
+Total Due: GBP 2,340.00
+
+Payment terms: 30 days. Thank you for your business.

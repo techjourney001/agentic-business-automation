@@ -1,0 +1,127 @@
+{
+  "vendors": [
+    {
+      "vendor_id": "V001",
+      "name": "Northwind Office Supplies Ltd",
+      "country": "GB"
+    },
+    {
+      "vendor_id": "V002",
+      "name": "Contoso Cleaning Services Ltd",
+      "country": "GB"
+    },
+    {
+      "vendor_id": "V003",
+      "name": "Fabrikam Logistics Ltd",
+      "country": "GB"
+    },
+    {
+      "vendor_id": "V004",
+      "name": "Tailspin IT Services Ltd",
+      "country": "GB"
+    },
+    {
+      "vendor_id": "V005",
+      "name": "Litware Print Solutions Ltd",
+      "country": "GB"
+    },
+    {
+      "vendor_id": "V006",
+      "name": "Adventure Works Catering Ltd",
+      "country": "GB"
+    }
+  ],
+  "purchase_orders": [
+    {
+      "po_number": "PO-1001",
+      "vendor_id": "V001",
+      "amount": 178.2,
+      "currency": "GBP",
+      "status": "open"
+    },
+    {
+      "po_number": "PO-1002",
+      "vendor_id": "V002",
+      "amount": 2328.0,
+      "currency": "GBP",
+      "status": "open"
+    },
+    {
+      "po_number": "PO-1003",
+      "vendor_id": "V003",
+      "amount": 516.0,
+      "currency": "GBP",
+      "status": "open"
+    },
+    {
+      "po_number": "PO-1004",
+      "vendor_id": "V004",
+      "amount": 2340.0,
+      "currency": "GBP",
+      "status": "open"
+    },
+    {
+      "po_number": "PO-1005",
+      "vendor_id": "V005",
+      "amount": 1514.4,
+      "currency": "GBP",
+      "status": "open"
+    },
+    {
+      "po_number": "PO-1006",
+      "vendor_id": "V006",
+      "amount": 504.0,
+      "currency": "GBP",
+      "status": "open"
+    },
+    {
+      "po_number": "PO-1007",
+      "vendor_id": "V001",
+      "amount": 160.8,
+      "currency": "GBP",
+      "status": "open"
+    },
+    {
+      "po_number": "PO-1008",
+      "vendor_id": "V003",
+      "amount": 936.0,
+      "currency": "GBP",
+      "status": "open"
+    },
+    {
+      "po_number": "PO-1009",
+      "vendor_id": "V004",
+      "amount": 1350.0,
+      "currency": "GBP",
+      "status": "open"
+    },
+    {
+      "po_number": "PO-1010",
+      "vendor_id": "V002",
+      "amount": 1985.28,
+      "currency": "GBP",
+      "status": "open"
+    },
+    {
+      "po_number": "PO-1011",
+      "vendor_id": "V005",
+      "amount": 1429.82,
+      "currency": "GBP",
+      "status": "open"
+    },
+    {
+      "po_number": "PO-1014",
+      "vendor_id": "V001",
+      "amount": 72.6,
+      "currency": "GBP",
+      "status": "open"
+    }
+  ],
+  "paid_invoices": [
+    {
+      "invoice_number": "INV-2026-0090",
+      "vendor_id": "V001",
+      "amount": 352.8
+    }
+  ]
+}

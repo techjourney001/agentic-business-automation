@@ -1,0 +1,11 @@
+lNVOICE  #  INV-2026-0143
+Supp1ier: Fabrikam Logistics Ltd
+Invoice date 05/11/2026
+P.O. ref PO-1003
+--------------------------------------------------
+Same-day courier                   2   £    45.00   £     90.00
+Pallet delivery                    4   £    85.00   £    340.00
+--------------------------------------------------
+Sub-tota1  £430.00
+V.A.T 20%  £86.00
+TOTAL (inc VAT) .... GBP 516.00

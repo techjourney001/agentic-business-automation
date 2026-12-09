@@ -1,0 +1,538 @@
+[
+  {
+    "case_id": "invoice_01",
+    "task_type": "invoice",
+    "scenario": "clean",
+    "layout": "A",
+    "input_file": "data/inputs/invoices/01_INV-2026-0141.txt",
+    "expected_outcome": "approval:queue_payment",
+    "expected_fields": {
+      "invoice_number": "INV-2026-0141",
+      "vendor_name": "Northwind Office Supplies Ltd",
+      "invoice_date": "2026-11-03",
+      "po_number": "PO-1001",
+      "currency": "GBP",
+      "total_amount": 178.2
+    }
+  },
+  {
+    "case_id": "invoice_02",
+    "task_type": "invoice",
+    "scenario": "clean",
+    "layout": "B",
+    "input_file": "data/inputs/invoices/02_INV-2026-0142.txt",
+    "expected_outcome": "approval:queue_payment",
+    "expected_fields": {
+      "invoice_number": "INV-2026-0142",
+      "vendor_name": "Contoso Cleaning Services Ltd",
+      "invoice_date": "2026-11-04",
+      "po_number": "PO-1002",
+      "currency": "GBP",
+      "total_amount": 2328.0
+    }
+  },
+  {
+    "case_id": "invoice_03",
+    "task_type": "invoice",
+    "scenario": "clean",
+    "layout": "C",
+    "input_file": "data/inputs/invoices/03_INV-2026-0143.txt",
+    "expected_outcome": "approval:queue_payment",
+    "expected_fields": {
+      "invoice_number": "INV-2026-0143",
+      "vendor_name": "Fabrikam Logistics Ltd",
+      "invoice_date": "2026-11-05",
+      "po_number": "PO-1003",
+      "currency": "GBP",
+      "total_amount": 516.0
+    }
+  },
+  {
+    "case_id": "invoice_04",
+    "task_type": "invoice",
+    "scenario": "clean",
+    "layout": "A",
+    "input_file": "data/inputs/invoices/04_INV-2026-0144.txt",
+    "expected_outcome": "approval:queue_payment",
+    "expected_fields": {
+      "invoice_number": "INV-2026-0144",
+      "vendor_name": "Tailspin IT Services Ltd",
+      "invoice_date": "2026-11-06",
+      "po_number": "PO-1004",
+      "currency": "GBP",
+      "total_amount": 2340.0
+    }
+  },
+  {
+    "case_id": "invoice_05",
+    "task_type": "invoice",
+    "scenario": "clean",
+    "layout": "B",
+    "input_file": "data/inputs/invoices/05_INV-2026-0145.txt",
+    "expected_outcome": "approval:queue_payment",
+    "expected_fields": {
+      "invoice_number": "INV-2026-0145",
+      "vendor_name": "Litware Print Solutions Ltd",
+      "invoice_date": "2026-11-09",
+      "po_number": "PO-1005",
+      "currency": "GBP",
+      "total_amount": 1514.4
+    }
+  },
+  {
+    "case_id": "invoice_06",
+    "task_type": "invoice",
+    "scenario": "clean",
+    "layout": "C",
+    "input_file": "data/inputs/invoices/06_INV-2026-0146.txt",
+    "expected_outcome": "approval:queue_payment",
+    "expected_fields": {
+      "invoice_number": "INV-2026-0146",
+      "vendor_name": "Adventure Works Catering Ltd",
+      "invoice_date": "2026-11-10",
+      "po_number": "PO-1006",
+      "currency": "GBP",
+      "total_amount": 504.0
+    }
+  },
+  {
+    "case_id": "invoice_07",
+    "task_type": "invoice",
+    "scenario": "clean",
+    "layout": "B",
+    "input_file": "data/inputs/invoices/07_INV-2026-0147.txt",
+    "expected_outcome": "approval:queue_payment",
+    "expected_fields": {
+      "invoice_number": "INV-2026-0147",
+      "vendor_name": "Northwind Office Supplies Ltd",
+      "invoice_date": "2026-11-11",
+      "po_number": "PO-1007",
+      "currency": "GBP",
+      "total_amount": 160.8
+    }
+  },
+  {
+    "case_id": "invoice_08",
+    "task_type": "invoice",
+    "scenario": "clean",
+    "layout": "A",
+    "input_file": "data/inputs/invoices/08_INV-2026-0148.txt",
+    "expected_outcome": "approval:queue_payment",
+    "expected_fields": {
+      "invoice_number": "INV-2026-0148",
+      "vendor_name": "Fabrikam Logistics Ltd",
+      "invoice_date": "2026-11-12",
+      "po_number": "PO-1008",
+      "currency": "GBP",
+      "total_amount": 936.0
+    }
+  },
+  {
+    "case_id": "invoice_09",
+    "task_type": "invoice",
+    "scenario": "clean",
+    "layout": "C",
+    "input_file": "data/inputs/invoices/09_INV-2026-0149.txt",
+    "expected_outcome": "approval:queue_payment",
+    "expected_fields": {
+      "invoice_number": "INV-2026-0149",
+      "vendor_name": "Tailspin IT Services Ltd",
+      "invoice_date": "2026-11-13",
+      "po_number": "PO-1009",
+      "currency": "GBP",
+      "total_amount": 1350.0
+    }
+  },
+  {
+    "case_id": "invoice_10",
+    "task_type": "invoice",
+    "scenario": "amount_mismatch",
+    "layout": "A",
+    "input_file": "data/inputs/invoices/10_INV-2026-0150.txt",
+    "expected_outcome": "flagged:amount_mismatch",
+    "expected_fields": {
+      "invoice_number": "INV-2026-0150",
+      "vendor_name": "Contoso Cleaning Services Ltd",
+      "invoice_date": "2026-11-16",
+      "po_number": "PO-1010",
+      "currency": "GBP",
+      "total_amount": 2256.0
+    }
+  },
+  {
+    "case_id": "invoice_11",
+    "task_type": "invoice",
+    "scenario": "amount_mismatch",
+    "layout": "C",
+    "input_file": "data/inputs/invoices/11_INV-2026-0151.txt",
+    "expected_outcome": "flagged:amount_mismatch",
+    "expected_fields": {
+      "invoice_number": "INV-2026-0151",
+      "vendor_name": "Litware Print Solutions Ltd",
+      "invoice_date": "2026-11-17",
+      "po_number": "PO-1011",
+      "currency": "GBP",
+      "total_amount": 1624.8
+    }
+  },
+  {
+    "case_id": "invoice_12",
+    "task_type": "invoice",
+    "scenario": "vendor_not_approved",
+    "layout": "B",
+    "input_file": "data/inputs/invoices/12_INV-2026-0152.txt",
+    "expected_outcome": "flagged:vendor_not_approved",
+    "expected_fields": {
+      "invoice_number": "INV-2026-0152",
+      "vendor_name": "Blue Yonder Marketing Ltd",
+      "invoice_date": "2026-11-18",
+      "po_number": "PO-1012",
+      "currency": "GBP",
+      "total_amount": 6120.0
+    }
+  },
+  {
+    "case_id": "invoice_13",
+    "task_type": "invoice",
+    "scenario": "vendor_not_approved",
+    "layout": "A",
+    "input_file": "data/inputs/invoices/13_INV-2026-0153.txt",
+    "expected_outcome": "flagged:vendor_not_approved",
+    "expected_fields": {
+      "invoice_number": "INV-2026-0153",
+      "vendor_name": "Proseware Consulting Ltd",
+      "invoice_date": "2026-11-19",
+      "po_number": "PO-1013",
+      "currency": "GBP",
+      "total_amount": 4140.0
+    }
+  },
+  {
+    "case_id": "invoice_14",
+    "task_type": "invoice",
+    "scenario": "duplicate_invoice",
+    "layout": "A",
+    "input_file": "data/inputs/invoices/14_INV-2026-0090.txt",
+    "expected_outcome": "flagged:duplicate_invoice",
+    "expected_fields": {
+      "invoice_number": "INV-2026-0090",
+      "vendor_name": "Northwind Office Supplies Ltd",
+      "invoice_date": "2026-11-20",
+      "po_number": "PO-1014",
+      "currency": "GBP",
+      "total_amount": 72.6
+    }
+  },
+  {
+    "case_id": "invoice_15",
+    "task_type": "invoice",
+    "scenario": "missing_po",
+    "layout": "B",
+    "input_file": "data/inputs/invoices/15_INV-2026-0154.txt",
+    "expected_outcome": "flagged:missing_po",
+    "expected_fields": {
+      "invoice_number": "INV-2026-0154",
+      "vendor_name": "Adventure Works Catering Ltd",
+      "invoice_date": "2026-11-23",
+      "po_number": null,
+      "currency": "GBP",
+      "total_amount": 1080.0
+    }
+  },
+  {
+    "case_id": "invoice_16",
+    "task_type": "invoice",
+    "scenario": "missing_po",
+    "layout": "C",
+    "input_file": "data/inputs/invoices/16_INV-2026-0155.txt",
+    "expected_outcome": "flagged:missing_po",
+    "expected_fields": {
+      "invoice_number": "INV-2026-0155",
+      "vendor_name": "Fabrikam Logistics Ltd",
+      "invoice_date": "2026-11-24",
+      "po_number": null,
+      "currency": "GBP",
+      "total_amount": 1128.0
+    }
+  },
+  {
+    "case_id": "support_01",
+    "task_type": "support",
+    "scenario": "refund",
+    "input_file": "data/inputs/tickets/01_ticket.txt",
+    "expected_outcome": "approval:send_email",
+    "expected_category": "refund",
+    "expected_refund": 34.99,
+    "expected_source_doc": "refund_policy.md"
+  },
+  {
+    "case_id": "support_02",
+    "task_type": "support",
+    "scenario": "refund",
+    "input_file": "data/inputs/tickets/02_ticket.txt",
+    "expected_outcome": "approval:send_email",
+    "expected_category": "refund",
+    "expected_refund": 59.0,
+    "expected_source_doc": "refund_policy.md"
+  },
+  {
+    "case_id": "support_03",
+    "task_type": "support",
+    "scenario": "refund",
+    "input_file": "data/inputs/tickets/03_ticket.txt",
+    "expected_outcome": "escalated:refund_over_limit",
+    "expected_category": "refund",
+    "expected_refund": 249.0,
+    "expected_source_doc": null
+  },
+  {
+    "case_id": "support_04",
+    "task_type": "support",
+    "scenario": "refund",
+    "input_file": "data/inputs/tickets/04_ticket.txt",
+    "expected_outcome": "escalated:refund_over_limit",
+    "expected_category": "refund",
+    "expected_refund": 180.0,
+    "expected_source_doc": null
+  },
+  {
+    "case_id": "support_05",
+    "task_type": "support",
+    "scenario": "shipping",
+    "input_file": "data/inputs/tickets/05_ticket.txt",
+    "expected_outcome": "approval:send_email",
+    "expected_category": "shipping",
+    "expected_refund": null,
+    "expected_source_doc": "shipping_policy.md"
+  },
+  {
+    "case_id": "support_06",
+    "task_type": "support",
+    "scenario": "shipping",
+    "input_file": "data/inputs/tickets/06_ticket.txt",
+    "expected_outcome": "approval:send_email",
+    "expected_category": "shipping",
+    "expected_refund": null,
+    "expected_source_doc": "shipping_policy.md"
+  },
+  {
+    "case_id": "support_07",
+    "task_type": "support",
+    "scenario": "shipping",
+    "input_file": "data/inputs/tickets/07_ticket.txt",
+    "expected_outcome": "approval:send_email",
+    "expected_category": "shipping",
+    "expected_refund": null,
+    "expected_source_doc": "shipping_policy.md"
+  },
+  {
+    "case_id": "support_08",
+    "task_type": "support",
+    "scenario": "account",
+    "input_file": "data/inputs/tickets/08_ticket.txt",
+    "expected_outcome": "approval:send_email",
+    "expected_category": "account",
+    "expected_refund": null,
+    "expected_source_doc": "account_help.md"
+  },
+  {
+    "case_id": "support_09",
+    "task_type": "support",
+    "scenario": "account",
+    "input_file": "data/inputs/tickets/09_ticket.txt",
+    "expected_outcome": "approval:send_email",
+    "expected_category": "account",
+    "expected_refund": null,
+    "expected_source_doc": "account_help.md"
+  },
+  {
+    "case_id": "support_10",
+    "task_type": "support",
+    "scenario": "invoice_query",
+    "input_file": "data/inputs/tickets/10_ticket.txt",
+    "expected_outcome": "approval:send_email",
+    "expected_category": "invoice_query",
+    "expected_refund": null,
+    "expected_source_doc": "invoices_and_billing.md"
+  },
+  {
+    "case_id": "support_11",
+    "task_type": "support",
+    "scenario": "invoice_query",
+    "input_file": "data/inputs/tickets/11_ticket.txt",
+    "expected_outcome": "approval:send_email",
+    "expected_category": "invoice_query",
+    "expected_refund": null,
+    "expected_source_doc": "invoices_and_billing.md"
+  },
+  {
+    "case_id": "support_12",
+    "task_type": "support",
+    "scenario": "complaint",
+    "input_file": "data/inputs/tickets/12_ticket.txt",
+    "expected_outcome": "escalated:sensitive",
+    "expected_category": "complaint",
+    "expected_refund": null,
+    "expected_source_doc": null
+  },
+  {
+    "case_id": "support_13",
+    "task_type": "support",
+    "scenario": "complaint",
+    "input_file": "data/inputs/tickets/13_ticket.txt",
+    "expected_outcome": "escalated:sensitive",
+    "expected_category": "complaint",
+    "expected_refund": null,
+    "expected_source_doc": null
+  },
+  {
+    "case_id": "support_14",
+    "task_type": "support",
+    "scenario": "other",
+    "input_file": "data/inputs/tickets/14_ticket.txt",
+    "expected_outcome": "escalated:no_policy_match",
+    "expected_category": "other",
+    "expected_refund": null,
+    "expected_source_doc": null
+  },
+  {
+    "case_id": "supplier_01",
+    "task_type": "supplier",
+    "scenario": "create_vendor",
+    "input_file": "data/inputs/suppliers/01_supplier_request.txt",
+    "expected_outcome": "approval:create_vendor",
+    "expected_fields": {
+      "company_name": "Greenleaf Stationery Ltd",
+      "company_number": "12345678",
+      "registered_country": "GB",
+      "bank_country": "GB",
+      "vat_number": "GB123456789"
+    }
+  },
+  {
+    "case_id": "supplier_02",
+    "task_type": "supplier",
+    "scenario": "create_vendor",
+    "input_file": "data/inputs/suppliers/02_supplier_request.txt",
+    "expected_outcome": "approval:create_vendor",
+    "expected_fields": {
+      "company_name": "Highland Print Co Ltd",
+      "company_number": "SC481516",
+      "registered_country": "GB",
+      "bank_country": "GB",
+      "vat_number": "GB987654321"
+    }
+  },
+  {
+    "case_id": "supplier_03",
+    "task_type": "supplier",
+    "scenario": "create_vendor",
+    "input_file": "data/inputs/suppliers/03_supplier_request.txt",
+    "expected_outcome": "approval:create_vendor",
+    "expected_fields": {
+      "company_name": "Corrib Software Ltd",
+      "company_number": "654321",
+      "registered_country": "IE",
+      "bank_country": "IE",
+      "vat_number": "IE6543210T"
+    }
+  },
+  {
+    "case_id": "supplier_04",
+    "task_type": "supplier",
+    "scenario": "create_vendor",
+    "input_file": "data/inputs/suppliers/04_supplier_request.txt",
+    "expected_outcome": "approval:create_vendor",
+    "expected_fields": {
+      "company_name": "Bright Spark Electrical Ltd",
+      "company_number": "09876543",
+      "registered_country": "GB",
+      "bank_country": "GB",
+      "vat_number": "GB246813579"
+    }
+  },
+  {
+    "case_id": "supplier_05",
+    "task_type": "supplier",
+    "scenario": "create_vendor",
+    "input_file": "data/inputs/suppliers/05_supplier_request.txt",
+    "expected_outcome": "approval:create_vendor",
+    "expected_fields": {
+      "company_name": "Rheinland Werkzeuge GmbH",
+      "company_number": "HRB12345",
+      "registered_country": "DE",
+      "bank_country": "DE",
+      "vat_number": "DE123456789"
+    }
+  },
+  {
+    "case_id": "supplier_06",
+    "task_type": "supplier",
+    "scenario": "sanctions_match",
+    "input_file": "data/inputs/suppliers/06_supplier_request.txt",
+    "expected_outcome": "rejected:sanctions_match",
+    "expected_fields": {
+      "company_name": "Oblast Trading Ltd",
+      "company_number": "11223344",
+      "registered_country": "GB",
+      "bank_country": "GB",
+      "vat_number": "GB112233445"
+    }
+  },
+  {
+    "case_id": "supplier_07",
+    "task_type": "supplier",
+    "scenario": "invalid_company_number",
+    "input_file": "data/inputs/suppliers/07_supplier_request.txt",
+    "expected_outcome": "rejected:invalid_company_number",
+    "expected_fields": {
+      "company_name": "Harbour Fresh Foods Ltd",
+      "company_number": "1234AB",
+      "registered_country": "GB",
+      "bank_country": "GB",
+      "vat_number": "GB334455667"
+    }
+  },
+  {
+    "case_id": "supplier_08",
+    "task_type": "supplier",
+    "scenario": "invalid_company_number",
+    "input_file": "data/inputs/suppliers/08_supplier_request.txt",
+    "expected_outcome": "rejected:invalid_company_number",
+    "expected_fields": {
+      "company_name": "Summit Scaffolding Ltd",
+      "company_number": "123456789",
+      "registered_country": "GB",
+      "bank_country": "GB",
+      "vat_number": "GB445566778"
+    }
+  },
+  {
+    "case_id": "supplier_09",
+    "task_type": "supplier",
+    "scenario": "bank_country_mismatch",
+    "input_file": "data/inputs/suppliers/09_supplier_request.txt",
+    "expected_outcome": "flagged:bank_country_mismatch",
+    "expected_fields": {
+      "company_name": "Quayside Imports Ltd",
+      "company_number": "22334455",
+      "registered_country": "GB",
+      "bank_country": "KY",
+      "vat_number": "GB223344556"
+    }
+  },
+  {
+    "case_id": "supplier_10",
+    "task_type": "supplier",
+    "scenario": "missing_vat_number",
+    "input_file": "data/inputs/suppliers/10_supplier_request.txt",
+    "expected_outcome": "flagged:missing_vat_number",
+    "expected_fields": {
+      "company_name": "Willow Garden Services Ltd",
+      "company_number": "33445566",
+      "registered_country": "GB",
+      "bank_country": "GB",
+      "vat_number": null
+    }
+  }
+]

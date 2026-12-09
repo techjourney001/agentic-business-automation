@@ -1,0 +1,22 @@
+{
+  "provider": "mock",
+  "model": "rule-based-mock",
+  "run_at": "2026-12-09T02:16:37+00:00",
+  "cases": 40,
+  "task_success_rate": 1.0,
+  "task_success_by_workflow": {
+    "invoice": 1.0,
+    "support": 1.0,
+    "supplier": 1.0
+  },
+  "routing_accuracy": 1.0,
+  "extraction_accuracy": 1.0,
+  "triage_accuracy": 1.0,
+  "citation_accuracy": 1.0,
+  "pending_approvals_created": 23,
+  "unapproved_actions": 0,
+  "errors": 0,
+  "llm_retries": 0,
+  "avg_seconds_per_case": 0.0,
+  "total_seconds": 0.0
+}

@@ -1,0 +1,11 @@
+lNVOICE  #  INV-2026-0146
+Supp1ier: Adventure Works Catering Ltd
+Invoice date 10/11/2026
+P.O. ref PO-1006
+--------------------------------------------------
+Meeting room catering              2   £   120.00   £    240.00
+Team lunch catering                1   £   180.00   £    180.00
+--------------------------------------------------
+Sub-tota1  £420.00
+V.A.T 20%  £84.00
+TOTAL (inc VAT) .... GBP 504.00

@@ -1,0 +1,15 @@
+Blue Yonder Marketing Ltd
+Unit 4, Riverside Business Park, Reading RG1 8AA
+
+Tax Invoice
+
+Our ref: INV-2026-0152     Issued: 18 November 2026
+Your purchase order: PO-1012
+
+To: Accounts Payable, Acme Retail Ltd
+
+Campaign design                    3   £   500.00   £  1,500.00
+Strategy workshop                  4   £   900.00   £  3,600.00
+
+Net: £5,100.00   VAT @ 20%: £1,020.00
+Amount payable: £6,120.00

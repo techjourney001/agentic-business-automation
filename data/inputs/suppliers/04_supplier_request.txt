@@ -1,0 +1,14 @@
+Subject: New supplier set-up
+
+Hello,
+
+We would like to be set up as a supplier for Acme Retail.
+
+Company name: Bright Spark Electrical Ltd
+Company number: 09876543
+We are registered in England.
+VAT number: GB246813579
+Our bank account is held in the UK.
+
+Kind regards,
+Accounts team

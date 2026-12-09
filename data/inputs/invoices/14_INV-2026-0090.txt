@@ -1,0 +1,17 @@
+INVOICE
+
+Invoice No: INV-2026-0090
+Date: 2026-11-20
+From: Northwind Office Supplies Ltd
+Bill To: Acme Retail Ltd, 1 High Street, London EC1A 1AA
+PO Number: PO-1014
+
+Description                      Qty   Unit price    Line total
+Ballpoint pens (pack of 50)        3   £    12.00   £     36.00
+A4 paper (box of 5 reams)          1   £    24.50   £     24.50
+
+Subtotal: £60.50
+VAT (20%): £12.10
+Total Due: GBP 72.60
+
+Payment terms: 30 days. Thank you for your business.

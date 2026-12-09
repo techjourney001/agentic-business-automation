@@ -1,0 +1,17 @@
+INVOICE
+
+Invoice No: INV-2026-0150
+Date: 2026-11-16
+From: Contoso Cleaning Services Ltd
+Bill To: Acme Retail Ltd, 1 High Street, London EC1A 1AA
+PO Number: PO-1010
+
+Description                      Qty   Unit price    Line total
+Office cleaning (monthly)          2   £   420.00   £    840.00
+Carpet deep clean                  4   £   260.00   £  1,040.00
+
+Subtotal: £1,880.00
+VAT (20%): £376.00
+Total Due: GBP 2,256.00
+
+Payment terms: 30 days. Thank you for your business.

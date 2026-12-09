@@ -1,0 +1,16 @@
+# Secrets: never commit API keys
+.env
+
+# Runtime state: approvals, audit log, executed actions
+data/runtime/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/

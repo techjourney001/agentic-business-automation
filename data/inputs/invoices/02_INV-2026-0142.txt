@@ -1,0 +1,15 @@
+Contoso Cleaning Services Ltd
+Unit 4, Riverside Business Park, Reading RG1 8AA
+
+Tax Invoice
+
+Our ref: INV-2026-0142     Issued: 4 November 2026
+Your purchase order: PO-1002
+
+To: Accounts Payable, Acme Retail Ltd
+
+Carpet deep clean                  1   £   260.00   £    260.00
+Office cleaning (monthly)          4   £   420.00   £  1,680.00
+
+Net: £1,940.00   VAT @ 20%: £388.00
+Amount payable: £2,328.00

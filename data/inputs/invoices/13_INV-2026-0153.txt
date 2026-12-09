@@ -1,0 +1,17 @@
+INVOICE
+
+Invoice No: INV-2026-0153
+Date: 2026-11-19
+From: Proseware Consulting Ltd
+Bill To: Acme Retail Ltd, 1 High Street, London EC1A 1AA
+PO Number: PO-1013
+
+Description                      Qty   Unit price    Line total
+Strategy workshop                  3   £   900.00   £  2,700.00
+Consulting day rate                1   £   750.00   £    750.00
+
+Subtotal: £3,450.00
+VAT (20%): £690.00
+Total Due: GBP 4,140.00
+
+Payment terms: 30 days. Thank you for your business.

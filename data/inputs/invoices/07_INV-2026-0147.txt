@@ -1,0 +1,15 @@
+Northwind Office Supplies Ltd
+Unit 4, Riverside Business Park, Reading RG1 8AA
+
+Tax Invoice
+
+Our ref: INV-2026-0147     Issued: 11 November 2026
+Your purchase order: PO-1007
+
+To: Accounts Payable, Acme Retail Ltd
+
+Ballpoint pens (pack of 50)        3   £    12.00   £     36.00
+A4 paper (box of 5 reams)          4   £    24.50   £     98.00
+
+Net: £134.00   VAT @ 20%: £26.80
+Amount payable: £160.80

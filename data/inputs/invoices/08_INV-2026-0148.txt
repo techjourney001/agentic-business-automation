@@ -1,0 +1,17 @@
+INVOICE
+
+Invoice No: INV-2026-0148
+Date: 2026-11-12
+From: Fabrikam Logistics Ltd
+Bill To: Acme Retail Ltd, 1 High Street, London EC1A 1AA
+PO Number: PO-1008
+
+Description                      Qty   Unit price    Line total
+Warehouse storage (week)           4   £   150.00   £    600.00
+Same-day courier                   4   £    45.00   £    180.00
+
+Subtotal: £780.00
+VAT (20%): £156.00
+Total Due: GBP 936.00
+
+Payment terms: 30 days. Thank you for your business.

@@ -1,0 +1,14 @@
+Subject: New supplier set-up
+
+Hello,
+
+We would like to be set up as a supplier for Acme Retail.
+
+Company name: Oblast Trading Ltd
+Company number: 11223344
+We are registered in United Kingdom.
+VAT number: GB112233445
+Our bank account is held in the United Kingdom.
+
+Kind regards,
+Accounts team

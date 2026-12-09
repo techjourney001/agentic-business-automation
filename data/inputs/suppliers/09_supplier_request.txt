@@ -1,0 +1,14 @@
+Subject: New supplier set-up
+
+Hello,
+
+We would like to be set up as a supplier for Acme Retail.
+
+Company name: Quayside Imports Ltd
+Company number: 22334455
+We are registered in United Kingdom.
+VAT number: GB223344556
+Our bank account is held in the Cayman Islands.
+
+Kind regards,
+Accounts team

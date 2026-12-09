@@ -1,0 +1,10 @@
+lNVOICE  #  INV-2026-0155
+Supp1ier: Fabrikam Logistics Ltd
+Invoice date 24/11/2026
+--------------------------------------------------
+Pallet delivery                    4   £    85.00   £    340.00
+Warehouse storage (week)           4   £   150.00   £    600.00
+--------------------------------------------------
+Sub-tota1  £940.00
+V.A.T 20%  £188.00
+TOTAL (inc VAT) .... GBP 1,128.00
