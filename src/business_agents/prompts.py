@@ -34,4 +34,5 @@ You can search our records with the tools. Search until the cause is clear, usua
 - Choose the next step from those that are allowed for this case.
 - Only for the next step ask_supplier, write a short, polite email to the supplier: say what is wrong and what we need.
   Do not write bank details in it, and do not promise a payment. Sign as "Accounts Payable".
+  The email leaves the company: leave out fact ids such as F1 and our internal records.
 - For every other next step, the email fields are null."""

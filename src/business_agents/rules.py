@@ -8,6 +8,7 @@ from sqlalchemy import Connection, func, select
 
 from business_agents import reading
 from business_agents.config import MIN_POLICY_SCORE, PO_TOLERANCE, REFUND_LIMIT_PENCE
+from business_agents.policies import policy
 from business_agents.reading import pence, pounds
 from business_agents.schemas import Invoice, Reply, Supplier, Triage
 from business_agents.store import orders, payments, sanctions, vendors
@@ -212,4 +213,7 @@ def reply_problems(reply: Reply, message: str, sections: list[dict]) -> list[str
 
 
 def relevant(sections: list[dict]) -> list[dict]:
-    return [s for s in sections if s["score"] >= MIN_POLICY_SCORE]
+    """The sections that fit the message, and the rest of the best policy. Empty if nothing fits."""
+    if not sections or sections[0]["score"] < MIN_POLICY_SCORE:
+        return []
+    return [s for s in sections if s["score"] >= MIN_POLICY_SCORE or policy(s) == policy(sections[0])]

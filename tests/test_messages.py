@@ -5,6 +5,7 @@ from conftest import ANA, BEN, Changed, document, sample
 from business_agents import reading
 from business_agents.config import DATA
 from business_agents.policies import Retriever, load_chunks
+from business_agents.rules import relevant
 from business_agents.schemas import Reply
 
 PASSWORD = "I can't log in to my account. How do I reset my password?"
@@ -64,6 +65,9 @@ def test_a_supplier_is_added_once(service):
 def test_policy_search():
     search = Retriever(load_chunks(DATA / "knowledge_base")).search
     assert search("how do I reset my password")[0]["source"] == SOURCE
+    faulty = relevant(search("The headphones I bought for £59 stopped working after 3 days. Can I get my money back?"))
+    assert "refund_policy.md#Faulty or damaged items" in [s["source"] for s in faulty]
+    assert relevant(search("recommend a good restaurant")) == []
     assert search("recommend a good restaurant")[0]["score"] < 0.12
 
 

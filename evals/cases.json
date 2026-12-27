@@ -489,7 +489,9 @@
       "proposed:email"
     ],
     "category": "refund",
-    "source": "refund_policy.md"
+    "source": [
+      "refund_policy.md#Refund timescales"
+    ]
   },
   {
     "id": "support_02",
@@ -501,7 +503,10 @@
       "proposed:email"
     ],
     "category": "refund",
-    "source": "refund_policy.md"
+    "source": [
+      "refund_policy.md#Faulty or damaged items",
+      "refund_policy.md#Eligibility for refunds"
+    ]
   },
   {
     "id": "support_03",
@@ -537,7 +542,9 @@
       "proposed:email"
     ],
     "category": "shipping",
-    "source": "shipping_policy.md"
+    "source": [
+      "shipping_policy.md#Late or missing parcels"
+    ]
   },
   {
     "id": "support_06",
@@ -549,7 +556,9 @@
       "proposed:email"
     ],
     "category": "shipping",
-    "source": "shipping_policy.md"
+    "source": [
+      "shipping_policy.md#Delivery times"
+    ]
   },
   {
     "id": "support_07",
@@ -561,7 +570,9 @@
       "proposed:email"
     ],
     "category": "shipping",
-    "source": "shipping_policy.md"
+    "source": [
+      "shipping_policy.md#Delivery costs"
+    ]
   },
   {
     "id": "support_08",
@@ -573,7 +584,9 @@
       "proposed:email"
     ],
     "category": "account",
-    "source": "account_help.md"
+    "source": [
+      "account_help.md#Resetting a password"
+    ]
   },
   {
     "id": "support_09",
@@ -585,7 +598,9 @@
       "proposed:email"
     ],
     "category": "account",
-    "source": "account_help.md"
+    "source": [
+      "account_help.md#Changing account details"
+    ]
   },
   {
     "id": "support_10",
@@ -597,7 +612,9 @@
       "proposed:email"
     ],
     "category": "invoice_query",
-    "source": "invoices_and_billing.md"
+    "source": [
+      "invoices_and_billing.md#VAT invoices"
+    ]
   },
   {
     "id": "support_11",
@@ -609,7 +626,9 @@
       "proposed:email"
     ],
     "category": "invoice_query",
-    "source": "invoices_and_billing.md"
+    "source": [
+      "invoices_and_billing.md#Double charges and billing errors"
+    ]
   },
   {
     "id": "support_12",

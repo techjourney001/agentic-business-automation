@@ -28,7 +28,7 @@ When an invoice is stopped, an agent searches the records, finds the cause and d
 | **An agent with limits** | It investigates stopped invoices with four read-only searches and at most five turns. Each sentence cites a fact, and its figures are checked. |
 | **Every value is checked in the document** | A value that the model invented or misread is not proposed. The page marks each value in the original text. |
 | **Two people for each action** | Preparers and approvers have separate roles, and nobody approves their own document. |
-| **Evaluated, not assumed** | 53 documents. 32 of them must not go through, for reasons such as fraud, duplicates or hidden instructions. The [results](#evaluation) include what the checks miss. |
+| **Evaluated, not assumed** | 53 documents. 32 of them must not go through, for reasons such as fraud, duplicates or hidden instructions. With OpenAI, all 53 had the right result, and the [evaluation](#evaluation) shows what the checks miss. |
 | **Cost under control** | Every call is priced and counted, and a daily limit stops the next one. |
 | **Ready to hand over** | One command to start, and a [handover guide](docs/handover.md) for the team that takes it on. |
 
@@ -91,7 +91,8 @@ The controls for these mistakes are in code and in the database, not in the prom
 
 <img src="docs/diagrams/architecture.png" width="620" alt="Architecture: AI reads, rules check, an agent investigates stopped invoices, another person approves, and one transaction saves the decision, the action and the audit log">
 
-The agent found the cause of a stopped invoice and drafted an email. Another person decides whether it is sent:
+The agent found the cause of a stopped invoice and drafted an email. Another person decides whether it is sent.
+The screenshots use the free offline rules:
 
 ![A stopped invoice with the facts that the agent found and an email draft](docs/screenshots/investigation.png)
 
@@ -131,14 +132,25 @@ The last row is the limit of this method: the checks compare values, not meaning
 
 **2. How good is a language model?** On 53 documents: 24 invoices, 12 supplier requests, 15 customer messages and 2 others.
 
-| Model | Right result | Invoice and supplier values read correctly | Cost |
-|---|---|---|---|
-| Offline rules | 53 of 53 | 252 of 252 | $0 |
-| OpenAI `gpt-6.1-terra` | Not run yet | Not run yet | |
-| Claude `claude-opus-5-6` | Not run yet | Not run yet | |
+| Model | Right result | Values read correctly | Right policy section | Agent answers that passed the checks | Cost |
+|---|---|---|---|---|---|
+| Offline rules | 53 of 53 | 252 of 252 | 8 of 9 | 16 of 16 | $0 |
+| **OpenAI `gpt-6.1-terra`** | **53 of 53** | **252 of 252** | **9 of 9** | **15 of 16** | **$0.12** |
+| Claude `claude-opus-5-6` | Not run yet | | | | |
 
-How to read these results: the sample is small, and the documents are simulated and cleaner than real ones. The offline rules were written
-for these layouts, so their score only shows that the evaluation works. The complete answers are in [`evals/results`](evals/results).
+With OpenAI, a document costs about $0.002 and takes 5 seconds (median). The one agent answer that failed contained a difference that the
+model had calculated itself. The checks allow only figures from the records, so a template took its place.
+
+The table shows the second run. In the first, 52 of 53 were right, and no document was wrongly proposed. Reading every answer, not only
+the score, showed four problems. Each was fixed and has a test:
+
+- A question about faulty headphones went to a person, because the search had missed one section of the refund policy.
+- Two email drafts to suppliers contained internal fact numbers, such as "[F1, F2]".
+- Some sentences contained invisible characters.
+- The facts for the agent showed an amount in euros as pounds. This was a mistake in my code, not in the model.
+
+How to read these results: the fixes were tested on the same documents that had shown the problems. The sample is small, and the documents are simulated and cleaner than real ones. The offline rules were written
+for these layouts, so their score only shows that the evaluation works. Claude is tested against a local server, not yet with paid calls. The complete answers are in [`evals/results`](evals/results).
 
 ## Connect other systems
 
@@ -157,7 +169,7 @@ carried out. In this demo nothing leaves the application.
 
 | Layer | Used here | Can switch to | How | Status |
 |---|---|---|---|---|
-| Language model | OpenAI, or the offline rules without a key | Claude | `LLM_PROVIDER` in `.env` | Both tested against a local server |
+| Language model | OpenAI, or the offline rules without a key | Claude | `LLM_PROVIDER` in `.env` | OpenAI evaluated. Claude tested against a local server |
 | Another model | – | Any provider with structured output and tools | One class with two methods in `llm.py` | Interface ready |
 | Database | PostgreSQL in Docker | SQLite | `DATABASE_URL` | Same tests on both |
 | Cloud database | – | Any managed PostgreSQL | `DATABASE_URL` | Not tested |
@@ -181,7 +193,7 @@ src/business_agents/
 web/src/             React and TypeScript interface
 evals/               evaluation and recorded results
 docs/                discovery brief, handover guide
-tests/               153 tests, no account needed
+tests/               156 tests, no account needed
 data/                simulated records, documents and policies
 ```
 

@@ -1,13 +1,20 @@
 """What a language model must return. Every answer is validated against these models."""
 from __future__ import annotations
 
-from typing import Literal
+import unicodedata
+from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 
 class Strict(BaseModel):
     model_config = ConfigDict(extra="forbid")
+
+    @field_validator("*", mode="before")
+    @classmethod
+    def no_invisible_characters(cls, value: Any) -> Any:
+        """Models sometimes add zero-width characters, which nobody would see in an email or a number."""
+        return "".join(c for c in value if unicodedata.category(c) != "Cf") if isinstance(value, str) else value
 
 
 class Route(Strict):

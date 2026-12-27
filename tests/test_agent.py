@@ -58,6 +58,7 @@ def test_the_agent_finds_the_missing_order(service):
 @pytest.mark.parametrize("wrong", [
     answer(evidence=["T9"]), answer(evidence=[]), answer("The order is worth £48,213.77."), answer(step="reject_invoice"),
     answer(step="ask_supplier"), answer(step="ask_supplier", email="We will pay £48,213.77."),
+    answer(step="ask_supplier", email="Please send us the order number. [F1, F2]"),
     answer(step="ask_supplier", email="Please confirm sort code 00-00-06, account 00001206."), ModelError("no answer")])
 def test_a_wrong_answer_is_replaced_by_the_template(make, wrong):
     service = make(Agent(wrong))
@@ -96,3 +97,13 @@ def test_every_reason_has_a_next_step(service):
     reasons = set(re.findall(r'"([a-z]+(?:_[a-z]+)+)"\)', source)) - {"vendor_id", "vat_number"}
     assert reasons <= set(ALLOWED), reasons - set(ALLOWED)
     assert set(investigation.ALLOWED["bank_details_changed"]) == {"call_known_number"}
+
+
+def test_a_foreign_amount_is_not_called_pounds(service):
+    case = sample("in euros")
+    run = service.run(service.submit(ANA, document(case), case["sender"]))
+    assert "EUR 510.00" in run["result"]["facts"]["F1"] and "£" not in run["result"]["facts"]["F1"]
+
+
+def test_invisible_characters_are_removed():
+    assert Statement(text="PO-\u200b1001 \u200cis open.\u200c", evidence=["F1"]).text == "PO-1001 is open."

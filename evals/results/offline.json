@@ -6,7 +6,7 @@
   "fields": 252,
   "fields_correct": 252,
   "replies": 9,
-  "replies_with_the_right_policy": 9,
+  "replies_with_the_right_policy": 8,
   "investigations": 16,
   "investigations_passed_the_checks": 16,
   "key_facts": 6,
@@ -863,7 +863,7 @@
         ],
         "answered": true
       },
-      "right_policy": true,
+      "right_policy": false,
       "checks": "Every figure is in the message or the policy"
     },
     {

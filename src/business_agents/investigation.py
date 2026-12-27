@@ -5,6 +5,7 @@ The agent chooses which records to read. It cannot write, pay or send: its email
 from __future__ import annotations
 
 import json
+import re
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 from sqlalchemy import select
@@ -67,7 +68,7 @@ class Toolbox:
     def __init__(self, store: Store, invoice: Invoice, checks: list[rules.Check]):
         self.store, self.invoice, self.calls = store, invoice, []
         self.facts = {"F1": f"Invoice {invoice.invoice_number} from {invoice.vendor_name}, "
-                            f"total {pounds(pence(invoice.total_amount))}, "
+                            f"total {_money(invoice)}, "
                             f"purchase order {invoice.po_number or 'not given'}."}
         for number, check in enumerate((c for c in checks if not c.passed), start=2):
             self.facts[f"F{number}"] = f"Failed check: {check.name}. {check.detail}."
@@ -144,7 +145,14 @@ def problems(answer: Investigation, reason: str, facts: dict[str, str]) -> list[
             found.append(f"figures in the email without evidence: {', '.join(sorted(extra))}")
         if any(reading.bank_details(email)):
             found.append("the email contains bank details")
+        if shown := [i for i in facts if re.search(rf"\b{i}\b", email)]:
+            found.append(f"the email shows our internal fact ids: {', '.join(shown)}")
     return found
+
+
+def _money(invoice: Invoice) -> str:
+    amount = pounds(pence(invoice.total_amount))
+    return amount if invoice.currency == "GBP" else f"{invoice.currency} {amount.removeprefix('£')}"
 
 
 def _figures(text: str) -> set[str]:

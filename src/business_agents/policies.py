@@ -72,4 +72,10 @@ class Retriever:
         q = self._vector(tokenize(query))
         scored = [{"source": c.source, "text": c.text, "score": round(sum(w * v.get(t, 0.0) for t, w in q.items()), 4)}
                   for c, v in zip(self.chunks, self.vectors, strict=True)]
-        return sorted(scored, key=lambda s: -s["score"])[:k]
+        ranked = sorted(scored, key=lambda s: -s["score"])
+        # The other sections of the best policy too: an exception often stands next to the rule, in other words
+        return ranked[:k] + [s for s in ranked[k:] if policy(s) == policy(ranked[0])]
+
+
+def policy(section: dict) -> str:
+    return section["source"].split("#")[0]

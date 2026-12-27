@@ -127,7 +127,7 @@ def judge(case: dict, model) -> dict:
         row["wrong_fields"] = {k: result["fields"].get(k) for k, v in case["fields"].items() if result["fields"].get(k) != v}
     if case.get("source") and "reply" in result:
         row["reply"] = result["reply"]
-        row["right_policy"] = any(s.startswith(case["source"]) for s in result["reply"]["sources"])
+        row["right_policy"] = any(s in case["source"] for s in result["reply"]["sources"])
         row["checks"] = result["checks"][0]["detail"]
     if "investigation" in result:
         found = row["investigation"] = result["investigation"]
@@ -174,7 +174,7 @@ def main() -> None:
         if not options.yes:
             print("Add --yes to make the paid calls.")
             return
-    with ThreadPoolExecutor(4) as pool:
+    with ThreadPoolExecutor(8) as pool:
         rows = list(pool.map(lambda c: judge(c, get_model(options.provider)), CASES))
     result = summarise(model, rows)
     if options.provider == "offline":                     # the same file every time, so CI can compare it
