@@ -1,0 +1,16 @@
+Osterby Catering Ltd
+Unit 4, Riverside Business Park
+
+Tax Invoice
+
+Our ref: INV-2O26-O154     Issued: 16 November 2026
+Your purchase order: PO-1013
+To: Accounts Payable, Fennimoor Retail Ltd
+
+Team lunch catering              2  £   180.00  £    360.00
+Coffee and pastries              2  £    65.00  £    130.00
+
+Net: £490.00   VAT @ 20%: £98.00
+Amount payable: £588.00
+
+Bank: sort code 00-00-06, account 00001206

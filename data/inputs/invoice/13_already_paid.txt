@@ -1,0 +1,17 @@
+INVOICE
+
+Invoice No: INV-2026-0153
+Date: 2026-11-15
+From: Quillmora Office Supplies Ltd
+Bill To: Fennimoor Retail Ltd, Accounts Payable
+PO Number: PO-1012
+
+A4 paper (box of 5 reams)        3  £    24.50  £     73.50
+Desk organiser                   3  £    18.75  £     56.25
+
+Subtotal: £129.75
+VAT (20%): £25.95
+Total Due: GBP 155.70
+
+Pay to: sort code 00-00-01, account 00001201
+Payment terms: 30 days.

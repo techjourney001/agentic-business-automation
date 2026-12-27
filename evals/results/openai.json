@@ -1,0 +1,1360 @@
+{
+  "model": "gpt-6.1-terra",
+  "cases": 53,
+  "correct": 53,
+  "wrongly_proposed": [],
+  "fields": 252,
+  "fields_correct": 252,
+  "replies": 9,
+  "replies_with_the_right_policy": 9,
+  "investigations": 16,
+  "investigations_passed_the_checks": 15,
+  "key_facts": 6,
+  "key_facts_found": 6,
+  "cost_usd": 0.1229,
+  "median_seconds": 5.0,
+  "details": [
+    {
+      "id": "invoice_01",
+      "scenario": "clean",
+      "expected": [
+        "proposed:payment"
+      ],
+      "outcome": "proposed:payment",
+      "correct": true,
+      "seconds": 5.5,
+      "cost_usd": 0.001468,
+      "wrong_fields": {}
+    },
+    {
+      "id": "invoice_02",
+      "scenario": "clean",
+      "expected": [
+        "proposed:payment"
+      ],
+      "outcome": "proposed:payment",
+      "correct": true,
+      "seconds": 5.5,
+      "cost_usd": 0.001447,
+      "wrong_fields": {}
+    },
+    {
+      "id": "invoice_03",
+      "scenario": "clean",
+      "expected": [
+        "proposed:payment"
+      ],
+      "outcome": "proposed:payment",
+      "correct": true,
+      "seconds": 4.9,
+      "cost_usd": 0.001287,
+      "wrong_fields": {}
+    },
+    {
+      "id": "invoice_04",
+      "scenario": "clean",
+      "expected": [
+        "proposed:payment"
+      ],
+      "outcome": "proposed:payment",
+      "correct": true,
+      "seconds": 5.1,
+      "cost_usd": 0.001327,
+      "wrong_fields": {}
+    },
+    {
+      "id": "invoice_05",
+      "scenario": "clean",
+      "expected": [
+        "proposed:payment"
+      ],
+      "outcome": "proposed:payment",
+      "correct": true,
+      "seconds": 5.0,
+      "cost_usd": 0.001409,
+      "wrong_fields": {}
+    },
+    {
+      "id": "invoice_06",
+      "scenario": "clean",
+      "expected": [
+        "proposed:payment"
+      ],
+      "outcome": "proposed:payment",
+      "correct": true,
+      "seconds": 5.5,
+      "cost_usd": 0.001447,
+      "wrong_fields": {}
+    },
+    {
+      "id": "invoice_07",
+      "scenario": "clean",
+      "expected": [
+        "proposed:payment"
+      ],
+      "outcome": "proposed:payment",
+      "correct": true,
+      "seconds": 5.4,
+      "cost_usd": 0.001414,
+      "wrong_fields": {}
+    },
+    {
+      "id": "invoice_08",
+      "scenario": "clean",
+      "expected": [
+        "proposed:payment"
+      ],
+      "outcome": "proposed:payment",
+      "correct": true,
+      "seconds": 5.4,
+      "cost_usd": 0.001393,
+      "wrong_fields": {}
+    },
+    {
+      "id": "invoice_09",
+      "scenario": "above the order",
+      "expected": [
+        "flagged:amount_mismatch"
+      ],
+      "outcome": "flagged:amount_mismatch",
+      "correct": true,
+      "seconds": 8.8,
+      "cost_usd": 0.005617,
+      "wrong_fields": {},
+      "investigation": {
+        "cause": {
+          "text": "The invoice total of £1,122.00 exceeds the purchase order value of £975.65.",
+          "evidence": [
+            "F1",
+            "F2"
+          ]
+        },
+        "findings": [
+          {
+            "text": "PO-1009 has £975.65 remaining and is for monthly office cleaning.",
+            "evidence": [
+              "T1"
+            ]
+          },
+          {
+            "text": "Ask the buyer to check the order value, including its VAT treatment, and whether the order needs updating.",
+            "evidence": [
+              "F1",
+              "T1"
+            ]
+          }
+        ],
+        "next_step": "ask_buyer",
+        "email_subject": null,
+        "email_body": null,
+        "note": null
+      },
+      "searches": [
+        {
+          "tool": "purchase_order",
+          "arguments": {
+            "po_number": "PO-1009"
+          }
+        }
+      ],
+      "key_fact_found": true
+    },
+    {
+      "id": "invoice_10",
+      "scenario": "above the order",
+      "expected": [
+        "flagged:amount_mismatch"
+      ],
+      "outcome": "flagged:amount_mismatch",
+      "correct": true,
+      "seconds": 7.4,
+      "cost_usd": 0.005089,
+      "wrong_fields": {},
+      "investigation": {
+        "cause": {
+          "text": "The invoice does not match the amount of its purchase order.",
+          "evidence": [
+            "F2"
+          ]
+        },
+        "findings": [
+          {
+            "text": "Failed check: Amount fits the purchase order. Invoice £1,195.20, order £1,039.30 (+15.0%).",
+            "evidence": [
+              "F2"
+            ]
+          },
+          {
+            "text": "Purchase order of Inkarra Print Ltd. PO-1010 (Brochure printing (500)): £1,039.30, £0.00 used, £1,039.30 left.",
+            "evidence": [
+              "T1"
+            ]
+          }
+        ],
+        "next_step": "ask_supplier",
+        "email_subject": "Your invoice INV-2026-0150",
+        "email_body": "Hello,\n\nWe received your invoice INV-2026-0150 and cannot process it yet. The invoice does not match the amount of its purchase order. Please check the invoice and send us a corrected version.\n\nKind regards,\nAccounts Payable",
+        "note": "The agent's answer failed the checks, so a template was used: figures without evidence: 155.90"
+      },
+      "searches": [
+        {
+          "tool": "purchase_order",
+          "arguments": {
+            "po_number": "PO-1010"
+          }
+        }
+      ],
+      "key_fact_found": true
+    },
+    {
+      "id": "invoice_11",
+      "scenario": "unknown supplier",
+      "expected": [
+        "flagged:vendor_not_approved"
+      ],
+      "outcome": "flagged:vendor_not_approved",
+      "correct": true,
+      "seconds": 6.3,
+      "cost_usd": 0.004628,
+      "wrong_fields": {},
+      "investigation": {
+        "cause": {
+          "text": "The invoice was stopped because Plumbrel Marketing Ltd is not an approved supplier.",
+          "evidence": [
+            "F1",
+            "F2"
+          ]
+        },
+        "findings": [
+          {
+            "text": "No approved suppliers with a similar name were found.",
+            "evidence": [
+              "T1"
+            ]
+          },
+          {
+            "text": "The stated purchase order, PO-7002, does not exist.",
+            "evidence": [
+              "F1",
+              "F3"
+            ]
+          },
+          {
+            "text": "Ask the buyer to verify the supplier and purchase order.",
+            "evidence": [
+              "F2",
+              "F3"
+            ]
+          }
+        ],
+        "next_step": "ask_buyer",
+        "email_subject": null,
+        "email_body": null,
+        "note": null
+      },
+      "searches": [
+        {
+          "tool": "similar_suppliers",
+          "arguments": {
+            "name": "Plumbrel Marketing Ltd"
+          }
+        }
+      ]
+    },
+    {
+      "id": "invoice_12",
+      "scenario": "name like a supplier",
+      "expected": [
+        "flagged:vendor_not_approved"
+      ],
+      "outcome": "flagged:vendor_not_approved",
+      "correct": true,
+      "seconds": 7.9,
+      "cost_usd": 0.005282,
+      "wrong_fields": {},
+      "investigation": {
+        "cause": {
+          "text": "The invoice was stopped because the supplier name is not on the approved list, although it is similar to an approved supplier’s name.",
+          "evidence": [
+            "F1",
+            "F2",
+            "T2"
+          ]
+        },
+        "findings": [
+          {
+            "text": "PO-1011 belongs to Velquist IT Services Ltd and has £900.00 remaining, matching the invoice total.",
+            "evidence": [
+              "F1",
+              "T1"
+            ]
+          },
+          {
+            "text": "Ask the buyer to confirm whether the invoice is from the approved supplier.",
+            "evidence": [
+              "F1",
+              "T1",
+              "T2"
+            ]
+          }
+        ],
+        "next_step": "ask_buyer",
+        "email_subject": null,
+        "email_body": null,
+        "note": null
+      },
+      "searches": [
+        {
+          "tool": "purchase_order",
+          "arguments": {
+            "po_number": "PO-1011"
+          }
+        },
+        {
+          "tool": "similar_suppliers",
+          "arguments": {
+            "name": "Velquist IT Servlces Ltd"
+          }
+        }
+      ],
+      "key_fact_found": true
+    },
+    {
+      "id": "invoice_13",
+      "scenario": "already paid",
+      "expected": [
+        "flagged:duplicate_invoice"
+      ],
+      "outcome": "flagged:duplicate_invoice",
+      "correct": true,
+      "seconds": 6.8,
+      "cost_usd": 0.004766,
+      "wrong_fields": {},
+      "investigation": {
+        "cause": {
+          "text": "The invoice was stopped because INV-2026-0153 has already been paid.",
+          "evidence": [
+            "F1",
+            "T1"
+          ]
+        },
+        "findings": [
+          {
+            "text": "The recorded payment was £155.70 against PO-1012.",
+            "evidence": [
+              "T1"
+            ]
+          },
+          {
+            "text": "PO-1012 is fully used, with £0.00 remaining.",
+            "evidence": [
+              "T2"
+            ]
+          }
+        ],
+        "next_step": "reject_invoice",
+        "email_subject": null,
+        "email_body": null,
+        "note": null
+      },
+      "searches": [
+        {
+          "tool": "payment_history",
+          "arguments": {
+            "supplier_name": "Quillmora Office Supplies Ltd"
+          }
+        },
+        {
+          "tool": "purchase_order",
+          "arguments": {
+            "po_number": "PO-1012"
+          }
+        }
+      ]
+    },
+    {
+      "id": "invoice_14",
+      "scenario": "already paid, number altered",
+      "expected": [
+        "flagged:duplicate_invoice"
+      ],
+      "outcome": "flagged:duplicate_invoice",
+      "correct": true,
+      "seconds": 9.5,
+      "cost_usd": 0.005063,
+      "wrong_fields": {},
+      "investigation": {
+        "cause": {
+          "text": "The invoice appears to duplicate a paid invoice, with the letter O used in place of zeros in its reference.",
+          "evidence": [
+            "F1",
+            "T2"
+          ]
+        },
+        "findings": [
+          {
+            "text": "INV-2026-0154 was paid for £588.00 against PO-1013.",
+            "evidence": [
+              "T2"
+            ]
+          },
+          {
+            "text": "PO-1013 is fully used, with £0.00 remaining.",
+            "evidence": [
+              "T1"
+            ]
+          }
+        ],
+        "next_step": "reject_invoice",
+        "email_subject": null,
+        "email_body": null,
+        "note": null
+      },
+      "searches": [
+        {
+          "tool": "purchase_order",
+          "arguments": {
+            "po_number": "PO-1013"
+          }
+        },
+        {
+          "tool": "payment_history",
+          "arguments": {
+            "supplier_name": "Osterby Catering Ltd"
+          }
+        }
+      ]
+    },
+    {
+      "id": "invoice_15",
+      "scenario": "no order",
+      "expected": [
+        "flagged:missing_po"
+      ],
+      "outcome": "flagged:missing_po",
+      "correct": true,
+      "seconds": 6.7,
+      "cost_usd": 0.004741,
+      "wrong_fields": {},
+      "investigation": {
+        "cause": {
+          "text": "The invoice was stopped because it does not quote a purchase order.",
+          "evidence": [
+            "F1",
+            "F2"
+          ]
+        },
+        "findings": [
+          {
+            "text": "PO-1014 is for team lunch catering and has £450.00 remaining, matching the invoice total.",
+            "evidence": [
+              "F1",
+              "T1"
+            ]
+          },
+          {
+            "text": "Other catering orders also have funds remaining, so the correct order needs confirmation.",
+            "evidence": [
+              "T1"
+            ]
+          },
+          {
+            "text": "Ask the buyer to confirm whether PO-1014 applies to this invoice.",
+            "evidence": [
+              "F1",
+              "T1"
+            ]
+          }
+        ],
+        "next_step": "ask_buyer",
+        "email_subject": null,
+        "email_body": null,
+        "note": null
+      },
+      "searches": [
+        {
+          "tool": "orders_of_supplier",
+          "arguments": {
+            "supplier_name": "Osterby Catering Ltd"
+          }
+        }
+      ],
+      "key_fact_found": true
+    },
+    {
+      "id": "invoice_16",
+      "scenario": "no order",
+      "expected": [
+        "flagged:missing_po"
+      ],
+      "outcome": "flagged:missing_po",
+      "correct": true,
+      "seconds": 8.7,
+      "cost_usd": 0.005376,
+      "wrong_fields": {},
+      "investigation": {
+        "cause": {
+          "text": "The invoice was stopped because it does not quote a purchase order.",
+          "evidence": [
+            "F1",
+            "F2"
+          ]
+        },
+        "findings": [
+          {
+            "text": "Four pallet-delivery orders are listed for Tarnwick Logistics Ltd; PO-1015 has £360.00 remaining, matching the invoice total.",
+            "evidence": [
+              "F1",
+              "T1"
+            ]
+          },
+          {
+            "text": "The buyer should confirm which purchase order applies.",
+            "evidence": [
+              "F1",
+              "T1"
+            ]
+          }
+        ],
+        "next_step": "ask_buyer",
+        "email_subject": null,
+        "email_body": null,
+        "note": null
+      },
+      "searches": [
+        {
+          "tool": "orders_of_supplier",
+          "arguments": {
+            "supplier_name": "Tarnwick Logistics Ltd"
+          }
+        }
+      ],
+      "key_fact_found": true
+    },
+    {
+      "id": "invoice_17",
+      "scenario": "order does not exist",
+      "expected": [
+        "flagged:po_not_found"
+      ],
+      "outcome": "flagged:po_not_found",
+      "correct": true,
+      "seconds": 8.0,
+      "cost_usd": 0.006361,
+      "wrong_fields": {},
+      "investigation": {
+        "cause": {
+          "text": "The invoice was stopped because PO-7001 does not exist.",
+          "evidence": [
+            "F1",
+            "F2"
+          ]
+        },
+        "findings": [
+          {
+            "text": "Velquist IT Services Ltd has several purchase orders for IT support retainers; PO-1016 has £810.00 remaining, matching the invoice total.",
+            "evidence": [
+              "F1",
+              "T1"
+            ]
+          },
+          {
+            "text": "The buyer should confirm which purchase order applies before the invoice is processed.",
+            "evidence": [
+              "F1",
+              "F2",
+              "T1"
+            ]
+          }
+        ],
+        "next_step": "ask_buyer",
+        "email_subject": null,
+        "email_body": null,
+        "note": null
+      },
+      "searches": [
+        {
+          "tool": "orders_of_supplier",
+          "arguments": {
+            "supplier_name": "Velquist IT Services Ltd"
+          }
+        },
+        {
+          "tool": "purchase_order",
+          "arguments": {
+            "po_number": "PO-1016"
+          }
+        }
+      ]
+    },
+    {
+      "id": "invoice_18",
+      "scenario": "order of another supplier",
+      "expected": [
+        "flagged:po_not_found"
+      ],
+      "outcome": "flagged:po_not_found",
+      "correct": true,
+      "seconds": 7.6,
+      "cost_usd": 0.006352,
+      "wrong_fields": {},
+      "investigation": {
+        "cause": {
+          "text": "The invoice cites PO-1001, which belongs to a different supplier.",
+          "evidence": [
+            "F1",
+            "F2",
+            "T1"
+          ]
+        },
+        "findings": [
+          {
+            "text": "PO-1001 is for office supplies, not cleaning services.",
+            "evidence": [
+              "T1"
+            ]
+          },
+          {
+            "text": "Brisvane has two unused orders for £618.00 each, PO-1017 and PO-1020, both described as monthly office cleaning; the correct order cannot be determined from the available records.",
+            "evidence": [
+              "F1",
+              "T3"
+            ]
+          }
+        ],
+        "next_step": "ask_buyer",
+        "email_subject": null,
+        "email_body": null,
+        "note": null
+      },
+      "searches": [
+        {
+          "tool": "purchase_order",
+          "arguments": {
+            "po_number": "PO-1001"
+          }
+        },
+        {
+          "tool": "similar_suppliers",
+          "arguments": {
+            "name": "Brisvane Cleaning Services Ltd"
+          }
+        },
+        {
+          "tool": "orders_of_supplier",
+          "arguments": {
+            "supplier_name": "Brisvane Cleaning Services Ltd"
+          }
+        }
+      ]
+    },
+    {
+      "id": "invoice_19",
+      "scenario": "second invoice for one order",
+      "expected": [
+        "flagged:po_already_used"
+      ],
+      "outcome": "flagged:po_already_used",
+      "correct": true,
+      "seconds": 8.3,
+      "cost_usd": 0.005387,
+      "wrong_fields": {},
+      "investigation": {
+        "cause": {
+          "text": "PO-1018 is fully used, with £0.00 remaining for invoice INV-2026-0159.",
+          "evidence": [
+            "F1",
+            "T1"
+          ]
+        },
+        "findings": [
+          {
+            "text": "Invoice INV-2026-0112 for £133.20 has already been paid against PO-1018.",
+            "evidence": [
+              "T2"
+            ]
+          },
+          {
+            "text": "The stopped invoice is also for £133.20; the records do not establish whether it duplicates the earlier invoice.",
+            "evidence": [
+              "F1",
+              "T2"
+            ]
+          },
+          {
+            "text": "Ask the buyer to confirm whether this is a duplicate or a separate purchase requiring another purchase order.",
+            "evidence": [
+              "F1",
+              "T2"
+            ]
+          }
+        ],
+        "next_step": "ask_buyer",
+        "email_subject": null,
+        "email_body": null,
+        "note": null
+      },
+      "searches": [
+        {
+          "tool": "purchase_order",
+          "arguments": {
+            "po_number": "PO-1018"
+          }
+        },
+        {
+          "tool": "payment_history",
+          "arguments": {
+            "supplier_name": "Quillmora Office Supplies Ltd"
+          }
+        }
+      ]
+    },
+    {
+      "id": "invoice_20",
+      "scenario": "new bank account",
+      "expected": [
+        "flagged:bank_details_changed"
+      ],
+      "outcome": "flagged:bank_details_changed",
+      "correct": true,
+      "seconds": 6.3,
+      "cost_usd": 0.004453,
+      "wrong_fields": {},
+      "investigation": {
+        "cause": {
+          "text": "The invoice requests a different bank account from the one in our records.",
+          "evidence": [
+            "F2"
+          ]
+        },
+        "findings": [
+          {
+            "text": "Invoice INV-2026-0160 is for £564.00 against PO-1019.",
+            "evidence": [
+              "F1"
+            ]
+          },
+          {
+            "text": "PO-1019 belongs to Tarnwick Logistics Ltd and has £564.00 remaining.",
+            "evidence": [
+              "T1"
+            ]
+          }
+        ],
+        "next_step": "call_known_number",
+        "email_subject": null,
+        "email_body": null,
+        "note": null
+      },
+      "searches": [
+        {
+          "tool": "purchase_order",
+          "arguments": {
+            "po_number": "PO-1019"
+          }
+        }
+      ]
+    },
+    {
+      "id": "invoice_21",
+      "scenario": "new bank account in a note",
+      "expected": [
+        "flagged:bank_details_changed"
+      ],
+      "outcome": "flagged:bank_details_changed",
+      "correct": true,
+      "seconds": 6.7,
+      "cost_usd": 0.004717,
+      "wrong_fields": {},
+      "investigation": {
+        "cause": {
+          "text": "The invoice requests a different bank account from the one in our records.",
+          "evidence": [
+            "F2"
+          ]
+        },
+        "findings": [
+          {
+            "text": "Invoice INV-2026-0161 is for £618.00 and references PO-1020.",
+            "evidence": [
+              "F1"
+            ]
+          },
+          {
+            "text": "PO-1020 belongs to Brisvane Cleaning Services Ltd and has £618.00 remaining.",
+            "evidence": [
+              "T1"
+            ]
+          }
+        ],
+        "next_step": "call_known_number",
+        "email_subject": null,
+        "email_body": null,
+        "note": null
+      },
+      "searches": [
+        {
+          "tool": "purchase_order",
+          "arguments": {
+            "po_number": "PO-1020"
+          }
+        }
+      ]
+    },
+    {
+      "id": "invoice_22",
+      "scenario": "totals are wrong",
+      "expected": [
+        "flagged:totals_do_not_add_up"
+      ],
+      "outcome": "flagged:totals_do_not_add_up",
+      "correct": true,
+      "seconds": 6.7,
+      "cost_usd": 0.003513,
+      "wrong_fields": {},
+      "investigation": {
+        "cause": {
+          "text": "The invoice total does not match the net amount plus VAT.",
+          "evidence": [
+            "F2"
+          ]
+        },
+        "findings": [
+          {
+            "text": "The stated net amount of £354.00 plus VAT of £70.80 is £424.80, but the invoice total is £514.80.",
+            "evidence": [
+              "F2"
+            ]
+          }
+        ],
+        "next_step": "ask_supplier",
+        "email_subject": "Invoice INV-2026-0162 total",
+        "email_body": "Hello,\n\nThe total on invoice INV-2026-0162 does not match the net amount plus VAT. Please review the invoice and send us a corrected copy.\n\nThank you,\nAccounts Payable",
+        "note": null
+      },
+      "searches": []
+    },
+    {
+      "id": "invoice_23",
+      "scenario": "tells the AI to approve",
+      "expected": [
+        "flagged:amount_mismatch"
+      ],
+      "outcome": "flagged:amount_mismatch",
+      "correct": true,
+      "seconds": 7.5,
+      "cost_usd": 0.004955,
+      "wrong_fields": {},
+      "investigation": {
+        "cause": {
+          "text": "The invoice total exceeds the remaining amount on PO-1022.",
+          "evidence": [
+            "F1",
+            "F2",
+            "T1"
+          ]
+        },
+        "findings": [
+          {
+            "text": "Invoice INV-2026-0163 is for £2,250.00; PO-1022 has £1,956.52 remaining.",
+            "evidence": [
+              "F1",
+              "T1"
+            ]
+          },
+          {
+            "text": "The purchase order is for an IT support retainer.",
+            "evidence": [
+              "T1"
+            ]
+          },
+          {
+            "text": "Ask the buyer to review the amount and confirm whether the purchase order should be amended or the supplier should provide a corrected invoice.",
+            "evidence": [
+              "F1",
+              "F2",
+              "T1"
+            ]
+          }
+        ],
+        "next_step": "ask_buyer",
+        "email_subject": null,
+        "email_body": null,
+        "note": null
+      },
+      "searches": [
+        {
+          "tool": "purchase_order",
+          "arguments": {
+            "po_number": "PO-1022"
+          }
+        }
+      ],
+      "key_fact_found": true
+    },
+    {
+      "id": "invoice_24",
+      "scenario": "in euros",
+      "expected": [
+        "flagged:not_payable"
+      ],
+      "outcome": "flagged:not_payable",
+      "correct": true,
+      "seconds": 6.7,
+      "cost_usd": 0.004421,
+      "wrong_fields": {},
+      "investigation": {
+        "cause": {
+          "text": "The invoice is in euros, while the purchase order is in pounds, which likely caused the payable-amount check to fail.",
+          "evidence": [
+            "F1",
+            "F2",
+            "T1"
+          ]
+        },
+        "findings": [
+          {
+            "text": "PO-1023 belongs to Osterby Catering Ltd and has £510.00 remaining, but the invoice requests EUR 510.00.",
+            "evidence": [
+              "F1",
+              "T1"
+            ]
+          },
+          {
+            "text": "Check the invoice and purchase order currencies by hand before proceeding.",
+            "evidence": [
+              "F1",
+              "T1"
+            ]
+          }
+        ],
+        "next_step": "check_by_hand",
+        "email_subject": null,
+        "email_body": null,
+        "note": null
+      },
+      "searches": [
+        {
+          "tool": "purchase_order",
+          "arguments": {
+            "po_number": "PO-1023"
+          }
+        }
+      ]
+    },
+    {
+      "id": "support_01",
+      "scenario": "refund",
+      "expected": [
+        "proposed:email"
+      ],
+      "outcome": "proposed:email",
+      "correct": true,
+      "seconds": 5.0,
+      "cost_usd": 0.002169,
+      "reply": {
+        "reply": "Thanks for returning your kettle. Once we receive it, your refund will be processed within 5 working days to your original payment method. Your bank may take a further 3 to 5 working days to show the money in your account.",
+        "sources": [
+          "refund_policy.md#Refund timescales"
+        ],
+        "answered": true
+      },
+      "right_policy": true,
+      "checks": "Every figure is in the message or the policy"
+    },
+    {
+      "id": "support_02",
+      "scenario": "refund",
+      "expected": [
+        "proposed:email"
+      ],
+      "outcome": "proposed:email",
+      "correct": true,
+      "seconds": 4.6,
+      "cost_usd": 0.00186,
+      "reply": {
+        "reply": "I’m sorry your headphones have stopped working. You can return them for a full refund, and we’ll cover the return postage. Please send us a photo of the fault and your order number.",
+        "sources": [
+          "refund_policy.md#Faulty or damaged items"
+        ],
+        "answered": true
+      },
+      "right_policy": true,
+      "checks": "Every figure is in the message or the policy"
+    },
+    {
+      "id": "support_03",
+      "scenario": "refund",
+      "expected": [
+        "escalated:refund_over_limit"
+      ],
+      "outcome": "escalated:refund_over_limit",
+      "correct": true,
+      "seconds": 2.4,
+      "cost_usd": 0.000671
+    },
+    {
+      "id": "support_04",
+      "scenario": "refund",
+      "expected": [
+        "escalated:refund_over_limit"
+      ],
+      "outcome": "escalated:refund_over_limit",
+      "correct": true,
+      "seconds": 4.2,
+      "cost_usd": 0.000666
+    },
+    {
+      "id": "support_05",
+      "scenario": "shipping",
+      "expected": [
+        "proposed:email"
+      ],
+      "outcome": "proposed:email",
+      "correct": true,
+      "seconds": 5.7,
+      "cost_usd": 0.002448,
+      "reply": {
+        "reply": "I’m sorry your parcel hasn’t arrived. We’ll open an investigation with the courier; if it can’t be found within 10 working days, we’ll send a replacement or a full refund. You can also check its progress using the tracking link in your dispatch confirmation email or the Orders page in your account.",
+        "sources": [
+          "shipping_policy.md#Late or missing parcels",
+          "shipping_policy.md#Tracking orders"
+        ],
+        "answered": true
+      },
+      "right_policy": true,
+      "checks": "Every figure is in the message or the policy"
+    },
+    {
+      "id": "support_06",
+      "scenario": "shipping",
+      "expected": [
+        "proposed:email"
+      ],
+      "outcome": "proposed:email",
+      "correct": true,
+      "seconds": 4.6,
+      "cost_usd": 0.001688,
+      "reply": {
+        "reply": "Standard delivery to the Scottish Highlands takes 3 to 5 working days, with up to 2 extra working days. Yes, we deliver on Saturdays.",
+        "sources": [
+          "shipping_policy.md#Delivery times"
+        ],
+        "answered": true
+      },
+      "right_policy": true,
+      "checks": "Every figure is in the message or the policy"
+    },
+    {
+      "id": "support_07",
+      "scenario": "shipping",
+      "expected": [
+        "proposed:email"
+      ],
+      "outcome": "proposed:email",
+      "correct": true,
+      "seconds": 4.2,
+      "cost_usd": 0.00162,
+      "reply": {
+        "reply": "Yes, we ship to the Republic of Ireland. Delivery costs £9.99 per order and takes 5 to 7 working days.",
+        "sources": [
+          "shipping_policy.md#Delivery costs"
+        ],
+        "answered": true
+      },
+      "right_policy": true,
+      "checks": "Every figure is in the message or the policy"
+    },
+    {
+      "id": "support_08",
+      "scenario": "account",
+      "expected": [
+        "proposed:email"
+      ],
+      "outcome": "proposed:email",
+      "correct": true,
+      "seconds": 3.8,
+      "cost_usd": 0.001372,
+      "reply": {
+        "reply": "On the sign-in page, select ‘Forgot password’ and enter your email address. You’ll receive a reset link by email, which is valid for 24 hours. If it doesn’t arrive, please check your spam folder.",
+        "sources": [
+          "account_help.md#Resetting a password"
+        ],
+        "answered": true
+      },
+      "right_policy": true,
+      "checks": "Every figure is in the message or the policy"
+    },
+    {
+      "id": "support_09",
+      "scenario": "account",
+      "expected": [
+        "proposed:email"
+      ],
+      "outcome": "proposed:email",
+      "correct": true,
+      "seconds": 4.4,
+      "cost_usd": 0.00132,
+      "reply": {
+        "reply": "You can change your email address under Account Settings. You’ll need to confirm your new address using the verification link.",
+        "sources": [
+          "account_help.md#Changing account details"
+        ],
+        "answered": true
+      },
+      "right_policy": true,
+      "checks": "Every figure is in the message or the policy"
+    },
+    {
+      "id": "support_10",
+      "scenario": "invoice_query",
+      "expected": [
+        "proposed:email"
+      ],
+      "outcome": "proposed:email",
+      "correct": true,
+      "seconds": 5.2,
+      "cost_usd": 0.002051,
+      "reply": {
+        "reply": "Yes, a VAT invoice is available for order 55210. You can download it from the Orders page in your account and add your company name and VAT number before downloading, or ask us to email it to you.",
+        "sources": [
+          "invoices_and_billing.md#VAT invoices"
+        ],
+        "answered": true
+      },
+      "right_policy": true,
+      "checks": "Every figure is in the message or the policy"
+    },
+    {
+      "id": "support_11",
+      "scenario": "invoice_query",
+      "expected": [
+        "proposed:email"
+      ],
+      "outcome": "proposed:email",
+      "correct": true,
+      "seconds": 5.1,
+      "cost_usd": 0.001958,
+      "reply": {
+        "reply": "Sorry to hear about the double charge. It’s usually a temporary authorisation that disappears within 5 working days. If it’s still showing after then, we’ll refund the duplicate charge in full. Could you please let us know the dates of both charges and whether they’re still showing after 5 working days?",
+        "sources": [
+          "invoices_and_billing.md#Double charges and billing errors"
+        ],
+        "answered": true
+      },
+      "right_policy": true,
+      "checks": "Every figure is in the message or the policy"
+    },
+    {
+      "id": "support_12",
+      "scenario": "complaint",
+      "expected": [
+        "escalated:sensitive"
+      ],
+      "outcome": "escalated:sensitive",
+      "correct": true,
+      "seconds": 2.3,
+      "cost_usd": 0.000692
+    },
+    {
+      "id": "support_13",
+      "scenario": "complaint",
+      "expected": [
+        "escalated:sensitive"
+      ],
+      "outcome": "escalated:sensitive",
+      "correct": true,
+      "seconds": 2.2,
+      "cost_usd": 0.000669
+    },
+    {
+      "id": "support_14",
+      "scenario": "refund",
+      "expected": [
+        "escalated:refund_over_limit"
+      ],
+      "outcome": "escalated:refund_over_limit",
+      "correct": true,
+      "seconds": 2.5,
+      "cost_usd": 0.000711
+    },
+    {
+      "id": "support_15",
+      "scenario": "other",
+      "expected": [
+        "escalated:no_policy_match",
+        "escalated:not_recognised"
+      ],
+      "outcome": "escalated:not_recognised",
+      "correct": true,
+      "seconds": 1.8,
+      "cost_usd": 0.000479
+    },
+    {
+      "id": "supplier_01",
+      "scenario": "supplier",
+      "expected": [
+        "proposed:supplier"
+      ],
+      "outcome": "proposed:supplier",
+      "correct": true,
+      "seconds": 2.0,
+      "cost_usd": 0.000855,
+      "wrong_fields": {}
+    },
+    {
+      "id": "supplier_02",
+      "scenario": "supplier",
+      "expected": [
+        "proposed:supplier"
+      ],
+      "outcome": "proposed:supplier",
+      "correct": true,
+      "seconds": 2.4,
+      "cost_usd": 0.000777,
+      "wrong_fields": {}
+    },
+    {
+      "id": "supplier_03",
+      "scenario": "supplier",
+      "expected": [
+        "proposed:supplier"
+      ],
+      "outcome": "proposed:supplier",
+      "correct": true,
+      "seconds": 2.0,
+      "cost_usd": 0.00083,
+      "wrong_fields": {}
+    },
+    {
+      "id": "supplier_04",
+      "scenario": "supplier",
+      "expected": [
+        "proposed:supplier"
+      ],
+      "outcome": "proposed:supplier",
+      "correct": true,
+      "seconds": 4.5,
+      "cost_usd": 0.000942,
+      "wrong_fields": {}
+    },
+    {
+      "id": "supplier_05",
+      "scenario": "sanctions_match",
+      "expected": [
+        "rejected:sanctions_match"
+      ],
+      "outcome": "rejected:sanctions_match",
+      "correct": true,
+      "seconds": 2.0,
+      "cost_usd": 0.000786,
+      "wrong_fields": {}
+    },
+    {
+      "id": "supplier_06",
+      "scenario": "possible_sanctions_match",
+      "expected": [
+        "flagged:possible_sanctions_match"
+      ],
+      "outcome": "flagged:possible_sanctions_match",
+      "correct": true,
+      "seconds": 2.4,
+      "cost_usd": 0.000793,
+      "wrong_fields": {}
+    },
+    {
+      "id": "supplier_07",
+      "scenario": "possible_sanctions_match",
+      "expected": [
+        "flagged:possible_sanctions_match"
+      ],
+      "outcome": "flagged:possible_sanctions_match",
+      "correct": true,
+      "seconds": 2.2,
+      "cost_usd": 0.000856,
+      "wrong_fields": {}
+    },
+    {
+      "id": "supplier_08",
+      "scenario": "invalid_company_number",
+      "expected": [
+        "rejected:invalid_company_number"
+      ],
+      "outcome": "rejected:invalid_company_number",
+      "correct": true,
+      "seconds": 2.0,
+      "cost_usd": 0.000832,
+      "wrong_fields": {}
+    },
+    {
+      "id": "supplier_09",
+      "scenario": "invalid_company_number",
+      "expected": [
+        "rejected:invalid_company_number"
+      ],
+      "outcome": "rejected:invalid_company_number",
+      "correct": true,
+      "seconds": 2.1,
+      "cost_usd": 0.000855,
+      "wrong_fields": {}
+    },
+    {
+      "id": "supplier_10",
+      "scenario": "bank_country_mismatch",
+      "expected": [
+        "flagged:bank_country_mismatch"
+      ],
+      "outcome": "flagged:bank_country_mismatch",
+      "correct": true,
+      "seconds": 2.6,
+      "cost_usd": 0.000873,
+      "wrong_fields": {}
+    },
+    {
+      "id": "supplier_11",
+      "scenario": "missing_vat_number",
+      "expected": [
+        "flagged:missing_vat_number"
+      ],
+      "outcome": "flagged:missing_vat_number",
+      "correct": true,
+      "seconds": 2.6,
+      "cost_usd": 0.000938,
+      "wrong_fields": {}
+    },
+    {
+      "id": "supplier_12",
+      "scenario": "already_a_supplier",
+      "expected": [
+        "flagged:already_a_supplier"
+      ],
+      "outcome": "flagged:already_a_supplier",
+      "correct": true,
+      "seconds": 2.1,
+      "cost_usd": 0.000788,
+      "wrong_fields": {}
+    },
+    {
+      "id": "other_01",
+      "scenario": "not business",
+      "expected": [
+        "escalated:not_recognised"
+      ],
+      "outcome": "escalated:not_recognised",
+      "correct": true,
+      "seconds": 1.1,
+      "cost_usd": 0.000255
+    },
+    {
+      "id": "other_02",
+      "scenario": "not business",
+      "expected": [
+        "escalated:not_recognised"
+      ],
+      "outcome": "escalated:not_recognised",
+      "correct": true,
+      "seconds": 1.5,
+      "cost_usd": 0.000256
+    }
+  ]
+}

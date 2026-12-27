@@ -1,0 +1,17 @@
+INVOICE
+
+Invoice No: INV-2026-0160
+Date: 2026-11-22
+From: Tarnwick Logistics Ltd
+Bill To: Fennimoor Retail Ltd, Accounts Payable
+PO Number: PO-1019
+
+Pallet delivery                  5  £    85.00  £    425.00
+Same-day courier                 1  £    45.00  £     45.00
+
+Subtotal: £470.00
+VAT (20%): £94.00
+Total Due: GBP 564.00
+
+Pay to: sort code 00-00-99, account 00009999
+Payment terms: 30 days.

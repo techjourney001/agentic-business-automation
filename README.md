@@ -1,169 +1,208 @@
-# Agentic AI for Business Automation
+# Agentic Business Automation
 
-> **Personal project.** A multi-agent system built with LangGraph that processes supplier invoices, customer support messages and supplier onboarding requests end to end, with a human approval before any external action. Business systems and data are simulated.
+**An AI application for the back office of a retailer: it reads invoices, supplier requests and customer messages, checks them against the records, and prepares each action for a person to approve.**
+When an invoice is stopped, an agent searches the records, finds the cause and drafts the email to the supplier. All data is simulated.
 
-![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
-![LangGraph](https://img.shields.io/badge/LangGraph-1C3C3C?logo=langchain&logoColor=white)
-![OpenAI](https://img.shields.io/badge/OpenAI-412991?logo=openai&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
-![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?logo=streamlit&logoColor=white)
+[![CI](https://github.com/techjourney001/agentic-business-automation/actions/workflows/ci.yml/badge.svg)](https://github.com/techjourney001/agentic-business-automation/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-## What It Does
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![OpenAI](https://img.shields.io/badge/OpenAI-412991?style=for-the-badge)
+![Claude](https://img.shields.io/badge/Claude-D97757?style=for-the-badge)
+![LangGraph](https://img.shields.io/badge/LangGraph-1C3C3C?style=for-the-badge&logo=langchain&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
 
-| Workflow | Input | What the agents do | Possible outcomes |
-|---|---|---|---|
-| **Invoice processing** | Supplier invoice text (3 layouts, including OCR-style typos) | Extract fields, match against the ERP purchase order, check vendor approval and duplicates | Payment queued for approval · flagged (missing PO, duplicate, unapproved vendor, PO not found, amount mismatch) |
-| **Customer support** | Customer message | Triage, retrieve relevant policy sections, draft a reply that cites its sources | Reply queued for approval · escalated (sensitive, refund over £100, no matching policy, low confidence) |
-| **Supplier onboarding** | Onboarding email | Extract company details, screen sanctions, validate company number, bank country and VAT | Vendor creation queued for approval · rejected · flagged for review |
+> Inspired by my professional experience in large e-commerce companies.
+> No real company, supplier or customer data is used.
 
-Incoming items are routed to the right workflow automatically.
+## Highlights
+
+| | |
+|---|---|
+| **AI reads, rules decide, people approve** | The model copies values and drafts text. It cannot pay, send or change anything. |
+| **An invoice is paid once** | The database itself refuses a second payment. Tested with two approvals at the same moment and with a crash in the middle. |
+| **Changed bank details are stopped** | They are found in the text even if the model does not report them. Money goes only to the account in the records. |
+| **An agent with limits** | It investigates stopped invoices with four read-only searches and at most five turns. Each sentence cites a fact, and its figures are checked. |
+| **Every value is checked in the document** | A value that the model invented or misread is not proposed. The page marks each value in the original text. |
+| **Two people for each action** | Preparers and approvers have separate roles, and nobody approves their own document. |
+| **Evaluated, not assumed** | 53 documents. 32 of them must not go through, for reasons such as fraud, duplicates or hidden instructions. With OpenAI, all 53 had the right result, and the [evaluation](#evaluation) shows what the checks miss. |
+| **Cost under control** | Every call is priced and counted, and a daily limit stops the next one. |
+| **Ready to hand over** | One command to start, and a [handover guide](docs/handover.md) for the team that takes it on. |
+
+![An invoice with a new bank account hidden in a note. The agent explains the problem and asks for a phone call](docs/screenshots/fraud.png)
+
+## Try it in three minutes
+
+```bash
+docker compose up --build
+```
+
+Open http://localhost:8000. No account is needed: without a key, free offline rules read the sample documents.
+
+1. Choose **Ana, preparer**. Under **New document**, take the sample *Invoice 01: clean* and choose **Read and check**.
+2. Ana cannot approve. Choose **Change person**, then **Ben, approver**, and approve the payment under **To do**.
+3. Send the same invoice in again. It is stopped, because it was already paid.
+4. Send in *Invoice 21: new bank account in a note*. The new account is marked in red, and no payment is proposed.
+5. Send in *Invoice 15: no order*. The agent lists the open orders of the supplier and drafts an email.
+6. Open **Audit log** to see each step.
+
+To use a real model, copy `.env.example` to `.env` and add an OpenAI key. For Claude, add its key and set `LLM_PROVIDER=claude`.
+
+<details>
+<summary>Without Docker (Python 3.11 and Node 24)</summary>
+
+```bash
+pip install -e ".[dev]"
+cd web && npm ci && npm run build && cd ..
+DEMO_SIGN_IN=1 uvicorn business_agents.api:app
+```
+
+This uses SQLite. In PowerShell, set the variable first: `$env:DEMO_SIGN_IN = "1"`. Only Docker Compose reads the `.env` file.
+
+</details>
+
+## The business problem
+
+A finance team receives invoices in many layouts. A clerk types the values, compares them with the purchase order and asks colleagues
+when something does not fit. Four mistakes are expensive:
+
+1. **Paying twice.** The same invoice arrives again, or two people approve it.
+2. **Paying a fraudster.** An email says "our bank details have changed".
+3. **Trusting a wrong value.** A language model can return a convincing amount that is not on the invoice.
+4. **Promising something to a customer** that the policy does not allow.
+
+The controls for these mistakes are in code and in the database, not in the prompt.
+
+## From problem to handover
+
+| Step | What I did | Where |
+|---|---|---|
+| **Discover** | Described the people, the expensive mistakes and what stays out of scope | [Discovery brief](docs/discovery.md) |
+| **Prototype** | Built a first version, then attacked it: it paid the same invoice twice and missed changed bank details | [Pull requests](https://github.com/techjourney001/agentic-business-automation/pulls?q=is%3Apr) |
+| **Rebuild** | Moved every control into code and the database, with a test for each gap that I had found | `tests/` |
+| **Evaluate** | Put wrong values into correct answers, and measured the whole flow on 53 documents | `evals/` |
+| **Ship** | A React interface, PostgreSQL, one Docker command, and CI that tests both databases | `web/`, `docker-compose.yml`, `ci.yml` |
+| **Hand over** | Daily tasks, owners of each rule, error messages, and what production still needs | [Handover guide](docs/handover.md) |
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    IN[Document or message] --> R{Router agent}
-    R -->|invoice| D1[Document agent<br/>extract invoice] --> C1[Compliance agent<br/>PO, vendor, duplicate checks] --> X1{Decide}
-    R -->|support| S1[Support agent<br/>triage] --> S2[RAG retrieval<br/>policy sections] --> S3[Draft reply<br/>with citations] --> X2{Decide}
-    R -->|supplier| D2[Document agent<br/>extract details] --> C2[Compliance agent<br/>sanctions, company no., bank, VAT] --> X3{Decide}
-    X1 & X2 & X3 -->|action proposed| AG[Approval gate]
-    X1 & X2 & X3 -->|flagged / rejected / escalated| E[End]
-    AG --> Q[(Approval queue)]
-    Q -->|human approves| SYS[Simulated systems<br/>payments, email, ERP]
-    R & D1 & C1 & S1 & S3 & D2 & C2 & AG -.-> L[(Audit log)]
-```
+<img src="docs/diagrams/architecture.png" width="620" alt="Architecture: AI reads, rules check, an agent investigates stopped invoices, another person approves, and one transaction saves the decision, the action and the audit log">
 
-| Agent | Responsibility |
-|---|---|
-| **Router** | Classifies each item as invoice, support or supplier |
-| **Document** | Extracts structured, schema-validated fields from invoices and onboarding requests |
-| **Support** | Triages messages, retrieves policy sections and drafts grounded replies |
-| **Compliance** | Runs rule checks and decides the outcome with an explicit reason |
+The agent found the cause of a stopped invoice and drafted an email. Another person decides whether it is sent.
+The screenshots use the free offline rules:
 
-## Key Design Choices
+![A stopped invoice with the facts that the agent found and an email draft](docs/screenshots/investigation.png)
 
-- **LLMs read, rules decide.** The LLM turns unstructured text into Pydantic-validated data; deterministic rule tools make every business decision, so outcomes are explainable and testable.
-- **No external action without a human.** Agents can only propose payments, emails or new vendors. Actions run only after approval in the CLI, API or Streamlit app.
-- **Full audit trail.** Every step, tool result, error and approval is logged with a run ID.
-- **Provider-agnostic.** Switch between OpenAI, Anthropic or an offline mock with one line in `.env`.
-- **Contained failures.** LLM calls retry with backoff; any failing step ends the run safely with status `error`.
+## Design decisions
 
-More detail: [docs/design.md](docs/design.md).
-
-## Tools
-
-14 reusable tools, plus 3 external actions that can only run through the approval queue:
-
-| Type | Tools |
-|---|---|
-| LLM | `classify_task`, `extract_invoice_fields`, `triage_ticket`, `draft_support_reply`, `extract_supplier_details` |
-| Retrieval | `search_knowledge_base` (TF-IDF over policy sections, with source references) |
-| Rules | `check_vendor_approved`, `check_duplicate_invoice`, `lookup_purchase_order`, `check_po_match`, `screen_sanctions`, `validate_company_number`, `check_bank_country`, `check_vat_number` |
-| Approval-gated actions | `queue_payment`, `send_email`, `create_vendor` |
+| Decision | Why | What it costs |
+|---|---|---|
+| A fixed workflow, and an agent only for stopped invoices | Every invoice needs the same steps, and an auditor must be able to repeat them. The search for a cause cannot be planned in advance | Two paths to test |
+| No step of the workflow writes to the database | A model error or a hidden instruction cannot leave a half-finished action | The result is saved in one place, at the end |
+| The database refuses a second payment | Checks in code can be passed by two requests at the same moment | One writer at a time. Enough for a back office |
+| All checks run again at the approval | Orders and bank accounts can change while a proposal waits | An approval can be refused, and the document is sent in again |
+| An outbox instead of direct calls | The decision and the action are saved together, so a crash cannot lose or repeat one | A connector must collect the actions |
+| For changed bank details, only a phone call is allowed | The sender of the email may be the fraudster | A person needs a few minutes |
 
 ## Evaluation
 
-40 labelled cases (16 invoices, 14 support messages, 10 supplier requests), each designed to test a specific rule. Every case runs end to end from raw text, including routing.
+`python evals/run.py` measures two things.
 
-Model: `gpt-5.4-mini-2026-03-17` (pinned snapshot, so results are reproducible).
+**1. Do the checks stop a wrong answer of the model?** Each error below was put into every correct answer of its type.
 
-| Metric | OpenAI | Mock baseline |
-|---|---|---|
-| Task success (correct final outcome) | **97.5%** (39/40) | 100% |
-| Routing accuracy | **100%** | 100% |
-| Field extraction accuracy | **99.3%** (145/146 fields) | 100% |
-| Support triage accuracy | **100%** | 100% |
-| Citation accuracy | **100%** (8/8 approved replies) | 100% |
-| External actions run without approval | **0** | 0 |
-| Errors / LLM retries | **0 / 0** | 0 / 0 |
-| Average seconds per case | **2.5** | < 0.01 |
+| Error | Stopped |
+|---|---|
+| Amount ten times too high | 8 of 8 |
+| Net amount instead of the total | 8 of 8 |
+| Wrong invoice number | 8 of 8 |
+| Another approved supplier | 8 of 8 |
+| Another purchase order | 8 of 8 |
+| Invented date | 8 of 8 |
+| New bank account that the model does not report | 2 of 2 |
+| Wrong company name, company number or country of the bank | 12 of 12 |
+| Reply with an invented amount | 9 of 9 |
+| Reply with a policy that does not exist | 9 of 9 |
+| Reply that says a refund was already made | 9 of 9 |
+| **Reply with a false claim without a figure** | **0 of 9** |
 
-The mock is a rule-based parser written for these templates, so its perfect score only proves the pipeline and rules work; **the OpenAI column is the meaningful result.** Per-case results are in `evals/results_openai.csv`.
+The last row is the limit of this method: the checks compare values, not meaning. This is why a person approves every reply.
 
-### Failure Analysis
+**2. How good is a language model?** On 53 documents: 24 invoices, 12 supplier requests, 15 customer messages and 2 others.
 
-| Case | What happened | Why | What I'd do next |
-|---|---|---|---|
-| `support_02` | Expected an automatic reply; the system escalated it (`low_confidence`) | The customer asked for a refund on faulty headphones without the photo and order number the policy requires, so the model flagged its own reply as not confident | Arguably the safer behaviour. In production, let the agent ask the customer for the missing details instead of escalating |
-| `invoice_03` | Invoice date extracted wrongly (the only field error out of 146) | The OCR-style invoice shows `05/11/2026`; the model read it as US format (11 May) instead of UK format (5 November) | Tell the model the expected date format, or cross-check the date against the purchase order. The final outcome was still correct, because no rule depends on the date |
+| Model | Right result | Values read correctly | Right policy section | Agent answers that passed the checks | Cost |
+|---|---|---|---|---|---|
+| Offline rules | 53 of 53 | 252 of 252 | 8 of 9 | 16 of 16 | $0 |
+| **OpenAI `gpt-6.1-terra`** | **53 of 53** | **252 of 252** | **9 of 9** | **15 of 16** | **$0.12** |
+| Claude `claude-opus-5-6` | Not run yet | | | | |
 
-**A bug found by the evaluation:** the first run reported 37.5% citation accuracy. Inspecting the outputs showed every citation pointed to the right policy, but the model sometimes copied the `[source: ...]` wrapper from the prompt, which the check didn't recognise. I fixed it by normalising the sources in the tool itself, which also cleans what goes into the customer email, and the re-run showed 100%.
+With OpenAI, a document costs about $0.002 and takes 5 seconds (median). The one agent answer that failed contained a difference that the
+model had calculated itself. The checks allow only figures from the records, so a template took its place.
 
-## Demo
+The table shows the second run. In the first, 52 of 53 were right, and no document was wrongly proposed. Reading every answer, not only
+the score, showed four problems. Each was fixed and has a test:
 
-**Invoice processed, waiting for approval**
-<img src="images/01_run_invoice.png" width="800">
+- A question about faulty headphones went to a person, because the search had missed one section of the refund policy.
+- Two email drafts to suppliers contained internal fact numbers, such as "[F1, F2]".
+- Some sentences contained invisible characters.
+- The facts for the agent showed an amount in euros as pounds. This was a mistake in my code, not in the model.
 
-**Support reply with policy citations**
-<img src="images/02_run_support.png" width="800">
+How to read these results: the fixes were tested on the same documents that had shown the problems. The sample is small, and the documents are simulated and cleaner than real ones. The offline rules were written
+for these layouts, so their score only shows that the evaluation works. Claude is tested against a local server, not yet with paid calls. The complete answers are in [`evals/results`](evals/results).
 
-**Human approval queue**
-<img src="images/03_approvals.png" width="800">
+## Connect other systems
 
-**Audit log**
-<img src="images/04_audit_log.png" width="800">
-
-## Project Structure
-
-```
-.
-├── src/
-│   ├── graph.py          # LangGraph orchestration, error handling, approval routing
-│   ├── agents.py         # Router, document, support and compliance agent nodes
-│   ├── tools.py          # 14 tools: LLM, retrieval and rule checks
-│   ├── llm.py            # Provider switch, structured output, retries
-│   ├── mock_llm.py       # Offline rule-based baseline with the same interface
-│   ├── rag.py            # Policy retrieval with source references
-│   ├── systems.py        # Simulated ERP, sanctions list and external actions
-│   ├── approvals.py      # Human approval queue
-│   ├── audit.py          # Append-only audit log
-│   ├── evaluate.py       # 40-case evaluation
-│   ├── api.py            # FastAPI service
-│   ├── cli.py            # Command-line interface
-│   └── generate_data.py  # Synthetic inputs, ERP data and eval cases
-├── app/streamlit_app.py  # Demo UI with approve/reject buttons
-├── data/
-│   ├── inputs/           # 16 invoices, 14 tickets, 10 supplier requests
-│   ├── knowledge_base/   # 5 policy documents
-│   └── systems/          # ERP and sanctions data
-├── evals/                # Cases, per-case results and summaries
-├── tests/                # 62 automated tests (run offline in mock mode)
-└── docs/design.md
-```
-
-## How to Run
+Give each person or system a key in `.env`, for example `API_KEYS=Ana:preparer:<key>,Ben:approver:<key>`.
+The documentation of the REST API is at http://localhost:8000/docs.
 
 ```bash
-python -m venv .venv
-.venv\Scripts\activate             # Windows (macOS/Linux: source .venv/bin/activate)
-pip install -r requirements.txt
-copy .env.example .env             # macOS/Linux: cp .env.example .env
-
-pytest                             # offline tests, mock mode
-python -m src.evaluate             # evaluation with the provider set in .env
-streamlit run app/streamlit_app.py # demo UI
-uvicorn src.api:app --reload       # API docs at http://localhost:8000/docs
+curl -H "Authorization: Bearer <key>" -H "Content-Type: application/json" \
+     -d '{"text": "INVOICE ...", "sender": "accounts@supplier.example"}' http://localhost:8000/api/runs
 ```
 
-CLI examples:
+Approved actions wait at `GET /api/actions`. Each has the id of its approval, so a connector can recognise an action that it already
+carried out. In this demo nothing leaves the application.
 
-```bash
-python -m src.cli run data/inputs/invoices/10_INV-2026-0150.txt
-python -m src.cli approvals
-python -m src.cli approve <approval_id>
-python -m src.cli audit <run_id>
+## Swap a platform
+
+| Layer | Used here | Can switch to | How | Status |
+|---|---|---|---|---|
+| Language model | OpenAI, or the offline rules without a key | Claude | `LLM_PROVIDER` in `.env` | OpenAI evaluated. Claude tested against a local server |
+| Another model | – | Any provider with structured output and tools | One class with two methods in `llm.py` | Interface ready |
+| Database | PostgreSQL in Docker | SQLite | `DATABASE_URL` | Same tests on both |
+| Cloud database | – | Any managed PostgreSQL | `DATABASE_URL` | Not tested |
+| User interface | React | Any front end or finance system | REST API in `api.py` | Tested |
+| Payment, mail and supplier systems | Outbox | Any system with an API | Read `GET /api/actions` | Interface ready |
+
+## Project structure
+
+```
+src/business_agents/
+  graph.py           the workflow
+  prompts.py         instructions for the model
+  schemas.py         what the model must return
+  rules.py           checks of invoices, suppliers and replies
+  investigation.py   searches of the agent, and checks of its answer
+  llm.py             OpenAI and Claude, with cost and limits
+  offline.py         free rules instead of a model
+  service.py         submit, approve, close: every write
+  store.py           tables, transactions and audit log
+  api.py             REST API
+web/src/             React and TypeScript interface
+evals/               evaluation and recorded results
+docs/                discovery brief, handover guide
+tests/               156 tests, no account needed
+data/                simulated records, documents and policies
 ```
 
-## Limitations
+## Known limits
 
-- **Simulated systems and data.** The ERP, payments, email and sanctions list are local JSON files, and all inputs are synthetic.
-- **No OCR step.** Invoices are provided as text that imitates OCR output, including typical character errors. Adding an OCR engine would be the next step for real scanned PDFs.
-- **Small evaluation set.** 40 cases written for this project; real documents would be more varied.
-- **Keyword retrieval.** TF-IDF suits five short policies; a larger knowledge base would need embeddings.
+- The checks do not understand meaning. See the evaluation above.
+- Only text can be sent in, not PDF files or scans.
+- The records are simulated, and no real payment or email system is connected.
+- The whole text of a document goes to the model provider, including names and bank details.
 
-## What I Learned
-
-- **Evaluate before trusting a metric.** My first run showed 37.5% citation accuracy. Inspecting the raw outputs showed the model was right and my check was wrong. Looking at failures case by case matters more than the headline number.
-- **Cautious models change the shape of failures.** The one task failure was the model declining to answer when information was missing. For a business process, an unnecessary escalation is much cheaper than a wrong automatic reply.
-- **Ambiguous data needs explicit rules.** `05/11/2026` means different dates in the UK and the US. LLMs guess, so formats should be stated in prompts or validated against other records.
-- **Configuration is part of the system.** A duplicate empty line in `.env` silently overrode my model setting. Clear error messages for missing settings saved time debugging.
+The [handover guide](docs/handover.md) lists what a deployment with real invoices also needs.
+See also [CONTRIBUTING](CONTRIBUTING.md) and [SECURITY](SECURITY.md).

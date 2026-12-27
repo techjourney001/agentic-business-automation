@@ -1,0 +1,17 @@
+INVOICE
+
+Invoice No: INV-2026-0162
+Date: 2026-11-24
+From: Inkarra Print Ltd
+Bill To: Fennimoor Retail Ltd, Accounts Payable
+PO Number: PO-1021
+
+Brochure printing (500)          1  £   310.00  £    310.00
+Poster printing A1               2  £    22.00  £     44.00
+
+Subtotal: £354.00
+VAT (20%): £70.80
+Total Due: GBP 514.80
+
+Pay to: sort code 00-00-05, account 00001205
+Payment terms: 30 days.

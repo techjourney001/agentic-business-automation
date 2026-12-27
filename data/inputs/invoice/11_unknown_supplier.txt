@@ -1,0 +1,16 @@
+Plumbrel Marketing Ltd
+Unit 4, Riverside Business Park
+
+Tax Invoice
+
+Our ref: INV-2026-0151     Issued: 13 November 2026
+Your purchase order: PO-7002
+To: Accounts Payable, Fennimoor Retail Ltd
+
+Brochure printing (500)          1  £   310.00  £    310.00
+Poster printing A1               1  £    22.00  £     22.00
+
+Net: £332.00   VAT @ 20%: £66.40
+Amount payable: £398.40
+
+Bank: sort code 00-00-05, account 00001205
