@@ -95,6 +95,9 @@ class Workflow:
             vendor = rules.find_vendor(db, invoice.vendor_name)
         result = {"checks": [c.as_dict() for c in checks]}
         if reason := rules.first_failure(checks):
+            if reason == "bank_details_changed":
+                other = reading.other_bank_details(vendor["sort_code"], vendor["account_number"], state["text"])
+                result["found_at"] = state["found_at"] | {f"other_bank_details_{i}": span for i, span in enumerate(other)}
             return {**result, "status": "flagged", "reason": reason}
         total = pence(invoice.total_amount)
         return {**result, "status": "proposed", "action": {

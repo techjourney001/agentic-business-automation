@@ -1,0 +1,20 @@
+%%{init: {"flowchart": {"wrappingWidth": 420, "nodeSpacing": 45, "rankSpacing": 40}, "themeVariables": {"edgeLabelBackground": "#ffffff"}}}%%
+flowchart TB
+    doc["Invoice, supplier request or customer message"] --> read["<b>AI</b> sorts it, then copies the fields<br/>or drafts a reply"]
+    read --> rules["<b>Rules</b> check that every value is in the document<br/>and fits our records"]
+    records[("Orders, payments,<br/>suppliers, policies")] --> rules
+    records --> agent
+    rules -- "invoice stopped" --> agent["<b>Agent</b> finds the cause:<br/>up to 5 turns, 4 read-only searches"]
+    rules -- "passed" --> approver["<b>Another person</b><br/>approves or rejects"]
+    rules -- "other cases" --> person["<b>A person</b> solves it"]
+    agent -- "email draft" --> approver
+    approver --> save[("<b>One transaction:</b> decision,<br/>action and audit log")]
+    save --> connectors["Outbox for the payment, mail and supplier systems"]
+    classDef ai fill:#fdf0d5,stroke:#b7791f,color:#17242b
+    classDef code fill:#cfeaee,stroke:#0b5f6b,color:#17242b
+    classDef people fill:#dff1e6,stroke:#1c6240,color:#17242b
+    classDef plain fill:#ffffff,stroke:#89979e,color:#17242b
+    class read,agent ai
+    class rules,save code
+    class approver,person people
+    class doc,records,connectors plain

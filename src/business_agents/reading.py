@@ -64,6 +64,13 @@ def bank_details(text: str) -> tuple[set[str], set[str]]:
             set(ACCOUNT.findall(text)) | {m.replace(" ", "") for m in IBAN.findall(text)})
 
 
+def other_bank_details(sort_code: str, account: str, text: str) -> list[tuple[int, int]]:
+    """Where the text has bank details that are not the given ones."""
+    ours = {re.sub(r"\D", "", sort_code), account}
+    found = [(m, m.lastindex or 0) for pattern in (SORT_CODE, ACCOUNT, IBAN) for m in pattern.finditer(text)]
+    return [m.span(group) for m, group in found if re.sub(r"\W", "", m[group]) not in ours]
+
+
 def words(name: str) -> list[str]:
     return [w for w in re.findall(r"[a-z0-9]+", name.lower().replace("&", " and ")) if w not in LEGAL_FORMS]
 

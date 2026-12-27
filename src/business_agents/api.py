@@ -154,4 +154,6 @@ if config.WEB.is_dir():
 
     @app.get("/", include_in_schema=False)
     def page() -> FileResponse:
-        return FileResponse(config.WEB / "index.html")
+        return FileResponse(config.WEB / "index.html", headers={
+            "Content-Security-Policy": "default-src 'self'; img-src 'self' data:; frame-ancestors 'none'",
+            "X-Content-Type-Options": "nosniff", "Referrer-Policy": "no-referrer", "Cache-Control": "no-cache"})

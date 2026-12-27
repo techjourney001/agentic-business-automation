@@ -128,9 +128,12 @@ def test_the_checks_run_again_at_the_approval(service, change):
     "Our bank has changed: sort code 00-00-97, account 00009797", "Pay to IBAN GB33 BUKB 2020 1555 5555 55",
     "New account no: 87654321"])
 def test_other_bank_details_are_found_even_if_the_model_does_not_report_them(make, note):
+    text = f"{CLEAN}\n{note}\n"
     service = make(Changed(sort_code=None, account_number=None))
-    run = service.run(service.submit(ANA, f"{CLEAN}\n{note}\n"))
+    run = service.run(service.submit(ANA, text))
     assert run["reason"] == "bank_details_changed"
+    marked = [text[slice(*span)] for name, span in run["result"]["found_at"].items() if name.startswith("other_bank")]
+    assert marked and all(m in note for m in marked)
     assert run["approval"] is None and run["result"]["investigation"]["next_step"] == "call_known_number"
 
 

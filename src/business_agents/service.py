@@ -1,6 +1,7 @@
 """What people can do: submit a document, decide an approval, close a case. Every write happens here, in one transaction."""
 from __future__ import annotations
 
+import textwrap
 import time
 from dataclasses import dataclass
 
@@ -57,7 +58,7 @@ def _title(state: State) -> str:
     fields = state.get("fields", {})
     if "invoice_number" in fields:
         return f"{fields['invoice_number']} · {fields['vendor_name']}"
-    return fields.get("company_name") or " ".join(state["text"].split())[:80]
+    return fields.get("company_name") or textwrap.shorten(state["text"], 80, placeholder="…")
 
 
 class Service:

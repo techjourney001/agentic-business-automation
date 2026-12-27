@@ -27,3 +27,12 @@ def test_the_steps_are_recorded_and_the_audit_log_has_no_document_text(service):
     lines = service.store.rows(select(audit))
     assert [line["event"] for line in lines] == ["submitted", "proposed"]
     assert "Quillmora" not in str(lines) and service.store.audit_is_intact()
+
+
+def test_the_web_page_explains_every_reason():
+    from business_agents.config import ROOT
+    from business_agents.investigation import ALLOWED
+    words = (ROOT / "web" / "src" / "words.ts").read_text(encoding="utf-8")
+    reasons = {e.split(":")[1] for c in CASES for e in c["expected"]} - {"payment", "email", "supplier"}
+    for reason in reasons | set(ALLOWED) | {"reply_failed_checks", "no_sender", "already_waiting", "not_recognised"}:
+        assert f"  {reason}: " in words, reason
