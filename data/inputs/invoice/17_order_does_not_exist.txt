@@ -1,0 +1,16 @@
+Velquist IT Services Ltd
+Unit 4, Riverside Business Park
+
+Tax Invoice
+
+Our ref: INV-2026-0157     Issued: 19 November 2026
+Your purchase order: PO-7001
+To: Accounts Payable, Fennimoor Retail Ltd
+
+IT support retainer              1  £   600.00  £    600.00
+Laptop setup                     1  £    75.00  £     75.00
+
+Net: £675.00   VAT @ 20%: £135.00
+Amount payable: £810.00
+
+Bank: sort code 00-00-04, account 00001204

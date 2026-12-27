@@ -1,0 +1,12 @@
+lNVOICE  #  INV-2026-0150
+Supp1ier: Inkarra Print Ltd
+Invoice date 12/11/2026
+P.O. ref PO-1010
+------------------------------------------------------------
+Brochure printing (500)          3  £   310.00  £    930.00
+Poster printing A1               3  £    22.00  £     66.00
+------------------------------------------------------------
+Sub-tota1  £996.00
+V.A.T 20%  £199.20
+TOTAL (inc VAT) .... GBP 1,195.20
+Pay: sort code 00-00-05 account 00001205

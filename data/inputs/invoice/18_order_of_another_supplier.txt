@@ -1,0 +1,12 @@
+lNVOICE  #  INV-2026-0158
+Supp1ier: Brisvane Cleaning Services Ltd
+Invoice date 20/11/2026
+P.O. ref PO-1001
+------------------------------------------------------------
+Office cleaning (monthly)        1  £   420.00  £    420.00
+Window cleaning                  1  £    95.00  £     95.00
+------------------------------------------------------------
+Sub-tota1  £515.00
+V.A.T 20%  £103.00
+TOTAL (inc VAT) .... GBP 618.00
+Pay: sort code 00-00-02 account 00001202

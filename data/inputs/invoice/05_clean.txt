@@ -1,0 +1,16 @@
+Inkarra Print Ltd
+Unit 4, Riverside Business Park
+
+Tax Invoice
+
+Our ref: INV-2026-0145     Issued: 7 November 2026
+Your purchase order: PO-1005
+To: Accounts Payable, Fennimoor Retail Ltd
+
+Brochure printing (500)          2  £   310.00  £    620.00
+Poster printing A1               4  £    22.00  £     88.00
+
+Net: £708.00   VAT @ 20%: £141.60
+Amount payable: £849.60
+
+Bank: sort code 00-00-05, account 00001205

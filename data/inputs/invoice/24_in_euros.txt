@@ -1,0 +1,17 @@
+INVOICE
+
+Invoice No: INV-2026-0164
+Date: 2026-11-26
+From: Osterby Catering Ltd
+Bill To: Fennimoor Retail Ltd, Accounts Payable
+PO Number: PO-1023
+
+Team lunch catering              2  €   180.00  €    360.00
+Coffee and pastries              1  €    65.00  €     65.00
+
+Subtotal: €425.00
+VAT (20%): €85.00
+Total Due: EUR 510.00
+
+Pay to: sort code 00-00-06, account 00001206
+Payment terms: 30 days.

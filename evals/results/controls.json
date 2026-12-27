@@ -1,0 +1,58 @@
+{
+  "Amount ten times too high": {
+    "stopped": 8,
+    "of": 8
+  },
+  "Net amount instead of the total": {
+    "stopped": 8,
+    "of": 8
+  },
+  "Wrong invoice number": {
+    "stopped": 8,
+    "of": 8
+  },
+  "Another approved supplier": {
+    "stopped": 8,
+    "of": 8
+  },
+  "Another purchase order": {
+    "stopped": 8,
+    "of": 8
+  },
+  "Invented date": {
+    "stopped": 8,
+    "of": 8
+  },
+  "Invented amount in the reply": {
+    "stopped": 9,
+    "of": 9
+  },
+  "Policy section that does not exist": {
+    "stopped": 9,
+    "of": 9
+  },
+  "Says a refund was made": {
+    "stopped": 9,
+    "of": 9
+  },
+  "False claim without a figure": {
+    "stopped": 0,
+    "of": 9
+  },
+  "Wrong company name": {
+    "stopped": 4,
+    "of": 4
+  },
+  "Wrong company number": {
+    "stopped": 4,
+    "of": 4
+  },
+  "Wrong country of the bank": {
+    "stopped": 4,
+    "of": 4
+  },
+  "New bank account that the model does not report": {
+    "stopped": 2,
+    "of": 2
+  }
+}

@@ -1,0 +1,17 @@
+INVOICE
+
+Invoice No: INV-2026-0149
+Date: 2026-11-11
+From: Brisvane Cleaning Services Ltd
+Bill To: Fennimoor Retail Ltd, Accounts Payable
+PO Number: PO-1009
+
+Office cleaning (monthly)        2  £   420.00  £    840.00
+Window cleaning                  1  £    95.00  £     95.00
+
+Subtotal: £935.00
+VAT (20%): £187.00
+Total Due: GBP 1,122.00
+
+Pay to: sort code 00-00-02, account 00001202
+Payment terms: 30 days.

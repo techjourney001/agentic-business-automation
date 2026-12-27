@@ -1,0 +1,252 @@
+{
+  "vendors": [
+    {
+      "vendor_id": "V001",
+      "name": "Quillmora Office Supplies Ltd",
+      "country": "GB",
+      "email": "accounts@quillmora.example",
+      "sort_code": "00-00-01",
+      "account_number": "00001201"
+    },
+    {
+      "vendor_id": "V002",
+      "name": "Brisvane Cleaning Services Ltd",
+      "country": "GB",
+      "email": "accounts@brisvane.example",
+      "sort_code": "00-00-02",
+      "account_number": "00001202"
+    },
+    {
+      "vendor_id": "V003",
+      "name": "Tarnwick Logistics Ltd",
+      "country": "GB",
+      "email": "accounts@tarnwick.example",
+      "sort_code": "00-00-03",
+      "account_number": "00001203"
+    },
+    {
+      "vendor_id": "V004",
+      "name": "Velquist IT Services Ltd",
+      "country": "GB",
+      "email": "accounts@velquist.example",
+      "sort_code": "00-00-04",
+      "account_number": "00001204"
+    },
+    {
+      "vendor_id": "V005",
+      "name": "Inkarra Print Ltd",
+      "country": "GB",
+      "email": "accounts@inkarra.example",
+      "sort_code": "00-00-05",
+      "account_number": "00001205"
+    },
+    {
+      "vendor_id": "V006",
+      "name": "Osterby Catering Ltd",
+      "country": "GB",
+      "email": "accounts@osterby.example",
+      "sort_code": "00-00-06",
+      "account_number": "00001206"
+    }
+  ],
+  "purchase_orders": [
+    {
+      "po_number": "PO-1001",
+      "vendor_id": "V001",
+      "description": "A4 paper (box of 5 reams)",
+      "amount_pence": 16260,
+      "currency": "GBP"
+    },
+    {
+      "po_number": "PO-1002",
+      "vendor_id": "V002",
+      "description": "Office cleaning (monthly)",
+      "amount_pence": 73200,
+      "currency": "GBP"
+    },
+    {
+      "po_number": "PO-1003",
+      "vendor_id": "V003",
+      "description": "Pallet delivery",
+      "amount_pence": 51600,
+      "currency": "GBP"
+    },
+    {
+      "po_number": "PO-1004",
+      "vendor_id": "V004",
+      "description": "IT support retainer",
+      "amount_pence": 171000,
+      "currency": "GBP"
+    },
+    {
+      "po_number": "PO-1005",
+      "vendor_id": "V005",
+      "description": "Brochure printing (500)",
+      "amount_pence": 84960,
+      "currency": "GBP"
+    },
+    {
+      "po_number": "PO-1006",
+      "vendor_id": "V006",
+      "description": "Team lunch catering",
+      "amount_pence": 80400,
+      "currency": "GBP"
+    },
+    {
+      "po_number": "PO-1007",
+      "vendor_id": "V001",
+      "description": "A4 paper (box of 5 reams)",
+      "amount_pence": 19890,
+      "currency": "GBP"
+    },
+    {
+      "po_number": "PO-1008",
+      "vendor_id": "V003",
+      "description": "Pallet delivery",
+      "amount_pence": 47400,
+      "currency": "GBP"
+    },
+    {
+      "po_number": "PO-1009",
+      "vendor_id": "V002",
+      "description": "Office cleaning (monthly)",
+      "amount_pence": 97565,
+      "currency": "GBP"
+    },
+    {
+      "po_number": "PO-1010",
+      "vendor_id": "V005",
+      "description": "Brochure printing (500)",
+      "amount_pence": 103930,
+      "currency": "GBP"
+    },
+    {
+      "po_number": "PO-1011",
+      "vendor_id": "V004",
+      "description": "IT support retainer",
+      "amount_pence": 90000,
+      "currency": "GBP"
+    },
+    {
+      "po_number": "PO-1012",
+      "vendor_id": "V001",
+      "description": "A4 paper (box of 5 reams)",
+      "amount_pence": 15570,
+      "currency": "GBP"
+    },
+    {
+      "po_number": "PO-1013",
+      "vendor_id": "V006",
+      "description": "Team lunch catering",
+      "amount_pence": 58800,
+      "currency": "GBP"
+    },
+    {
+      "po_number": "PO-1014",
+      "vendor_id": "V006",
+      "description": "Team lunch catering",
+      "amount_pence": 45000,
+      "currency": "GBP"
+    },
+    {
+      "po_number": "PO-1015",
+      "vendor_id": "V003",
+      "description": "Pallet delivery",
+      "amount_pence": 36000,
+      "currency": "GBP"
+    },
+    {
+      "po_number": "PO-1016",
+      "vendor_id": "V004",
+      "description": "IT support retainer",
+      "amount_pence": 81000,
+      "currency": "GBP"
+    },
+    {
+      "po_number": "PO-1017",
+      "vendor_id": "V002",
+      "description": "Office cleaning (monthly)",
+      "amount_pence": 61800,
+      "currency": "GBP"
+    },
+    {
+      "po_number": "PO-1018",
+      "vendor_id": "V001",
+      "description": "A4 paper (box of 5 reams)",
+      "amount_pence": 13320,
+      "currency": "GBP"
+    },
+    {
+      "po_number": "PO-1019",
+      "vendor_id": "V003",
+      "description": "Pallet delivery",
+      "amount_pence": 56400,
+      "currency": "GBP"
+    },
+    {
+      "po_number": "PO-1020",
+      "vendor_id": "V002",
+      "description": "Office cleaning (monthly)",
+      "amount_pence": 61800,
+      "currency": "GBP"
+    },
+    {
+      "po_number": "PO-1021",
+      "vendor_id": "V005",
+      "description": "Brochure printing (500)",
+      "amount_pence": 51480,
+      "currency": "GBP"
+    },
+    {
+      "po_number": "PO-1022",
+      "vendor_id": "V004",
+      "description": "IT support retainer",
+      "amount_pence": 195652,
+      "currency": "GBP"
+    },
+    {
+      "po_number": "PO-1023",
+      "vendor_id": "V006",
+      "description": "Team lunch catering",
+      "amount_pence": 51000,
+      "currency": "GBP"
+    }
+  ],
+  "payments": [
+    {
+      "vendor_id": "V001",
+      "invoice_key": "1NV20260153",
+      "invoice_number": "INV-2026-0153",
+      "po_number": "PO-1012",
+      "amount_pence": 15570,
+      "state": "paid"
+    },
+    {
+      "vendor_id": "V006",
+      "invoice_key": "1NV20260154",
+      "invoice_number": "INV-2026-0154",
+      "po_number": "PO-1013",
+      "amount_pence": 58800,
+      "state": "paid"
+    },
+    {
+      "vendor_id": "V001",
+      "invoice_key": "1NV20260112",
+      "invoice_number": "INV-2026-0112",
+      "po_number": "PO-1018",
+      "amount_pence": 13320,
+      "state": "paid"
+    }
+  ],
+  "sanctions": [
+    {
+      "name": "Oblanska Trading Ltd"
+    },
+    {
+      "name": "Kestrov Maritime Holdings"
+    },
+    {
+      "name": "Vostrel Export Group"
+    }
+  ]
+}

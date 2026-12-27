@@ -1,0 +1,17 @@
+INVOICE
+
+Invoice No: INV-2026-0152
+Date: 2026-11-14
+From: Velquist IT Servlces Ltd
+Bill To: Fennimoor Retail Ltd, Accounts Payable
+PO Number: PO-1011
+
+IT support retainer              1  £   600.00  £    600.00
+Laptop setup                     2  £    75.00  £    150.00
+
+Subtotal: £750.00
+VAT (20%): £150.00
+Total Due: GBP 900.00
+
+Pay to: sort code 00-00-04, account 00001204
+Payment terms: 30 days.

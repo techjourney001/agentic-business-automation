@@ -1,0 +1,12 @@
+lNVOICE  #  INV-2026-0146
+Supp1ier: Osterby Catering Ltd
+Invoice date 08/11/2026
+P.O. ref PO-1006
+------------------------------------------------------------
+Team lunch catering              3  £   180.00  £    540.00
+Coffee and pastries              2  £    65.00  £    130.00
+------------------------------------------------------------
+Sub-tota1  £670.00
+V.A.T 20%  £134.00
+TOTAL (inc VAT) .... GBP 804.00
+Pay: sort code 00-00-06 account 00001206

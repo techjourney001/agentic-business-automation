@@ -1,0 +1,16 @@
+Brisvane Cleaning Services Ltd
+Unit 4, Riverside Business Park
+
+Tax Invoice
+
+Our ref: INV-2026-0142     Issued: 4 November 2026
+Your purchase order: PO-1002
+To: Accounts Payable, Fennimoor Retail Ltd
+
+Office cleaning (monthly)        1  £   420.00  £    420.00
+Window cleaning                  2  £    95.00  £    190.00
+
+Net: £610.00   VAT @ 20%: £122.00
+Amount payable: £732.00
+
+Bank: sort code 00-00-02, account 00001202
