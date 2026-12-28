@@ -40,7 +40,7 @@ async def start(app: FastAPI):
     yield
 
 
-app = FastAPI(title="Agentic business automation", version="2.0.0", lifespan=start)
+app = FastAPI(title="Back-office automation", version="2.0.0", lifespan=start)
 
 
 def service(request: Request) -> Service:

@@ -1,7 +1,7 @@
 services:
   app:
     build: .
-    image: agentic-business-automation
+    image: back-office-automation
     ports: ["127.0.0.1:8000:8000"]      # this computer only
     depends_on:
       database:

@@ -1,7 +1,7 @@
 # Security
 
 Please report a vulnerability privately with **Report a vulnerability** on the
-[Security tab](https://github.com/techjourney001/agentic-business-automation/security), not in a public issue.
+[Security tab](https://github.com/techjourney001/back-office-automation/security), not in a public issue.
 
 - All companies, people, bank details and documents in this repository are invented. It must never contain real ones.
 - Credentials are never committed. They come from environment variables.

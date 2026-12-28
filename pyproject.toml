@@ -1,5 +1,5 @@
 [project]
-name = "agentic-business-automation"
+name = "back-office-automation"
 version = "2.0.0"
 description = "Agents prepare invoices, customer replies and supplier requests. Rules decide, and people approve"
 requires-python = ">=3.11"

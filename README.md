@@ -1,9 +1,9 @@
-# Agentic Business Automation
+# Back-Office Automation
 
 **An AI application for the back office of a retailer: it reads invoices, supplier requests and customer messages, checks them against the records, and prepares each action for a person to approve.**
 When an invoice is stopped, an agent searches the records, finds the cause and drafts the email to the supplier. All data is simulated.
 
-[![CI](https://github.com/techjourney001/agentic-business-automation/actions/workflows/ci.yml/badge.svg)](https://github.com/techjourney001/agentic-business-automation/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![CI](https://github.com/techjourney001/back-office-automation/actions/workflows/ci.yml/badge.svg)](https://github.com/techjourney001/back-office-automation/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
@@ -81,7 +81,7 @@ The controls for these mistakes are in code and in the database, not in the prom
 | Step | What I did | Where |
 |---|---|---|
 | **Discover** | Described the people, the expensive mistakes and what stays out of scope | [Discovery brief](docs/discovery.md) |
-| **Prototype** | Built a first version, then attacked it: it paid the same invoice twice and missed changed bank details | [Pull requests](https://github.com/techjourney001/agentic-business-automation/pulls?q=is%3Apr) |
+| **Prototype** | Built a first version, then attacked it: it paid the same invoice twice and missed changed bank details | [Pull requests](https://github.com/techjourney001/back-office-automation/pulls?q=is%3Apr) |
 | **Rebuild** | Moved every control into code and the database, with a test for each gap that I had found | `tests/` |
 | **Evaluate** | Put wrong values into correct answers, and measured the whole flow on 53 documents | `evals/` |
 | **Ship** | A React interface, PostgreSQL, one Docker command, and CI that tests both databases | `web/`, `docker-compose.yml`, `ci.yml` |
