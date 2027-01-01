@@ -4,7 +4,7 @@ version = "2.0.0"
 description = "Agents prepare invoices, customer replies and supplier requests. Rules decide, and people approve"
 requires-python = ">=3.11"
 dependencies = ["pydantic==2.14.4", "langgraph==1.3.6", "sqlalchemy==2.1.10", "psycopg[binary]==3.3.11", "openai==3.76.1", "anthropic==2.25.0",
-                "fastapi==0.169.0", "uvicorn==0.58.0"]
+                "fastapi==0.170.1", "uvicorn==0.58.0"]
 
 [project.optional-dependencies]
 dev = ["pytest==9.2.0", "httpx==0.29.0", "ruff==0.17.8"]
